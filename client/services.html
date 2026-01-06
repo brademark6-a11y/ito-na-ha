@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | VETIFY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* --- 1. GLOBAL VARIABLES --- 
+       Dito mo babaguhin ang main colors ng site. 
+      -------------------------------------------------- */
+     :root { 
+        --primary-blue: #38bdf8; 
+        --secondary-blue: #0ea5e9;  
+        --brand-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #38bdf8); /* Nadagdag para sa btn-main */
+        --bg-grey: #f8fafc; 
+        --text-main: #1e293b; 
+        --text-muted: #64748b;
+        --glass-white: rgba(255, 255, 255, 0.9); 
+        --card-bg: #ffffff;  
+        --border-color: rgba(0,0,0,0.06);   
+        --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); 
+        --dark-text: #1e293b;
+        --danger: #991b1b;
+    }
+
+    /* --- 2. DARK THEME OVERRIDES --- 
+       Awtomatikong magpapalit ang kulay ng variables kapag active ang .dark-theme
+    -------------------------------------------------- */
+    .dark-theme {
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --card-bg: #1e293b;
+        --bg-grey: #0f172a; /* Inayos ko para mas dark kesa sa light mode */
+        --border-color: rgba(255, 255, 255, 0.1);
+        --dark-text: #f1f5f9;
+        --glass-white: rgba(30, 41, 59, 0.9);
+    }
+
+    /* --- 3. BASE STYLES --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {  
+        font-family: 'Plus Jakarta Sans', sans-serif;  
+        background-color: var(--bg-grey); 
+        color: var(--text-main); 
+        padding-bottom: 50px; 
+        transition: background 0.3s ease; /* Para smooth ang paglipat sa dark mode */
+    }
+
+    /* --- 4. ANIMATIONS --- */
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    @keyframes slideDown { 
+        from { opacity: 0; transform: translateY(-10px); } 
+        to { opacity: 1; transform: translateY(0); } 
+    }
+
+    /* --- 5. HEADER & NAVBAR --- */
+    .main-header { position: sticky; top: 0; z-index: 2000; transition: all 0.4s ease; padding: 20px 0; background: var(--glass-white); backdrop-filter: blur(10px); }
+    .header-content { display: flex; justify-content: space-between; align-items: center; padding: 0 25px; height: 50px; max-width: 1400px; margin: 0 auto; }
+    .logo-box img { width: 140px; }
+    
+   /* Base style ng bawat link sa navbar */
+.navbar a { 
+    text-decoration: none; 
+    color: var(--text-muted); 
+    font-weight: 700; 
+    font-size: 13px; 
+    padding: 8px 18px; 
+    border-radius: 50px; 
+    transition: all 0.3s ease; 
+    background: transparent;
+    display: inline-block;
+}
+
+/* Highlight para sa Active link at kapag tinitapatan ng mouse (Hover) */
+.navbar a.active, 
+.navbar a:hover { 
+    background: var(--brand-gradient); 
+    background-size: 200% 200%; 
+    animation: gradientMove 5s ease infinite; 
+    color: white !important; 
+    box-shadow: 0 4px 15px rgba(129, 140, 248, 0.3);
+}
+    /* --- 6. PROFILE BUTTON & DROPDOWN --- */
+    .profile-wrapper { position: relative; }
+    .profile-btn { display: flex; align-items: center; gap: 12px; background: transparent; border: none; cursor: pointer; }
+    .profile-info { text-align: right; line-height: 1.2; }
+    .profile-info p { font-size: 13px; font-weight: 800; margin: 0; color: var(--dark-text); }
+    .profile-info span { font-size: 11px; font-weight: 700; color: var(--secondary-blue); }
+    
+    .profile-avatar { width: 42px; height: 42px; border-radius: 14px; background: rgba(56,189,248,0.15); color: var(--secondary-blue); display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(56,189,248,0.3); transition: 0.3s; }
+    .profile-avatar.large { width: 50px; height: 50px; border-radius: 16px; font-size: 20px; }
+    .profile-btn:hover .profile-avatar { background: var(--secondary-blue); color: white; }
+
+    .profile-panel { position: absolute; right: 0; top: calc(100% + 16px); width: 260px; background: var(--card-bg); border-radius: 20px; box-shadow: 0 20px 50px rgba(15,42,68,0.15); border: 1px solid var(--border-color); display: none; overflow: hidden; }
+    .profile-panel.show { display: block; animation: slideDown 0.25s ease; }
+    .profile-panel-header { display: flex; gap: 12px; padding: 18px; border-bottom: 1px solid var(--border-color); align-items: center; }
+    .profile-panel-body { padding: 12px; }
+    .profile-panel-body button { width: 100%; background: transparent; border: none; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.2s; color: var(--dark-text); }
+    .profile-panel-body button:hover { background: #f1f9ff; color: var(--secondary-blue); }
+    
+    .profile-panel-footer { padding: 12px; border-top: 1px solid var(--border-color); }
+    .logout-btn { width: 100%; background: #fee2e2; color: #991b1b; border: none; padding: 12px; border-radius: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+    /* --- 7. MODALS --- */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 3000; }
+    .modal-content { background: var(--card-bg); width: 90%; max-width: 500px; padding: 30px; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative; animation: slideDown 0.3s ease; }
+    .modal-close { position: absolute; top: 20px; right: 20px; background: var(--bg-grey); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; color: var(--text-muted); z-index: 10; }
+    
+    .modal-form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+    .modal-form label { font-weight: 700; font-size: 14px; color: var(--dark-text); }
+    .modal-form input, .modal-form select { padding: 12px; border: 1px solid var(--border-color); border-radius: 10px; font-family: inherit; background: var(--bg-grey); color: var(--dark-text); width: 100%; }
+
+    /* --- 8. SETTINGS UI & TOGGLES --- */
+    .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color); }
+    .settings-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .settings-info p { font-size: 11px; color: var(--text-muted); }
+    
+    .switch { position: relative; display: inline-block; width: 42px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px; }
+    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--secondary-blue); }
+    input:checked + .slider:before { transform: translateX(18px); }
+
+    /* --- 9. ACTION BUTTONS --- */
+    .data-actions { display: flex; gap: 10px; margin-top: 20px; }
+    
+    .btn-data { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-grey); font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--dark-text); transition: 0.2s; }
+    .btn-data:hover { background: #e2e8f0; border-color: #cbd5e1; }
+
+    .btn-main { 
+        background: var(--brand-gradient); 
+        background-size: 200% 200%; 
+        animation: gradientMove 5s ease infinite; 
+        color: white; 
+        padding: 14px 25px; 
+        border-radius: 50px; 
+        border: none; 
+        font-weight: 700; 
+        cursor: pointer; 
+        width: 100%; 
+        transition: transform 0.2s ease;
+    }
+    .btn-main:active { transform: scale(0.98); }
+/* Security Elements */
+.security-badge { display: flex; align-items: center; gap: 8px; background: #f0fdf4; color: #166534; padding: 6px 12px; border-radius: 50px; font-size: 11px; font-weight: 800; border: 1px solid #bbf7d0; margin-bottom: 15px; width: fit-content; }
+.security-banner { background: #e0f2fe; border: 1px solid #bae6fd; padding: 15px 25px; border-radius: 20px; margin-bottom: 30px; display: flex; align-items: center; gap: 15px; color: #0369a1; font-size: 13px; font-weight: 600; }
+
+        /* --- Page Content --- */
+        .container { width: 92%; max-width: 1200px; margin: 0 auto; }
+        .hero-banner {
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #38bdf8);
+            background-size: 200% 200%;
+            animation: gradientMove 4s ease infinite;
+            border-radius: 60px; 
+            margin: 10px 0 30px; 
+            position: relative; 
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.15);
+            width: 100%; padding: 45px 50px; min-height: 220px; display: flex; flex-direction: column; justify-content: center;
+        }
+
+        .hero-banner h1 { font-size: 32px; font-weight: 800; margin-bottom: 15px; color: white; position: relative; z-index: 2; }
+        .hero-banner p { font-size: 14px; opacity: 0.95; max-width: 800px; line-height: 1.6; color: white; position: relative; z-index: 2; }
+        .hero-banner i.bg-icon { position: absolute; right: -20px; bottom: -20px; font-size: 240px; opacity: 0.15; transform: rotate(-15deg); color: white; z-index: 1; }
+
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; margin-bottom: 60px; }
+        .service-card { background: white; border-radius: 24px; padding: 30px; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); border: 1px solid #f1f5f9; transition: 0.3s; position: relative; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.07); }
+
+        .icon-wrapper { width: 60px; height: 60px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 20px; }
+        .service-card h3 { font-size: 20px; font-weight: 800; color: var(--dark-text); margin-bottom: 12px; }
+        .service-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 25px; flex-grow: 1; }
+
+        .btn-details { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: var(--primary-blue); text-decoration: none; transition: 0.2s; }
+        .btn-details:hover { gap: 12px; color: #6366f1; }
+
+        .cta-box { background: #fff; border: 2px dashed #e2e8f0; border-radius: 24px; padding: 40px; text-align: center; margin-bottom: 60px; }
+        .book-btn { display: inline-block; background: var(--primary-blue); color: white; padding: 15px 35px; border-radius: 50px; text-decoration: none; font-weight: 800; margin-top: 20px; box-shadow: 0 10px 20px rgba(14, 165, 233, 0.2); }
+    </style>
+</head>
+<body>
+<header class="main-header">
+    <div class="header-content">      
+        <a href="#" class="logo-box">
+            <img src="https://api.builder.io/api/v1/image/assets/TEMP/601e7ce376ebc12baea701438bda54aa021f45c3" alt="VETIFY">
+        </a>
+        <nav class="navbar">
+            <a href="homepage.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="appointment.html">Appointments</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="about us.html">About Us</a>
+        </nav>
+
+           <div class="profile-wrapper">
+            <button class="profile-btn" id="profile-trigger">
+                <div class="profile-info">
+                    <p id="top-name">Mark Bryan Brade</p>
+                    <span id="top-role">Premium Client</span>
+                </div>
+                <div class="profile-avatar"><i class="fas fa-user"></i></div>
+            </button>
+
+            <div class="profile-panel" id="profile-dropdown">
+                <div class="profile-panel-header">
+                    <div class="profile-avatar large"><i class="fas fa-user"></i></div>
+                    <div><h4 id="panel-name">Mark Bryan Brade</h4><small id="panel-role">Premium Client</small></div>
+                </div>
+                <div class="profile-panel-body">
+                    <button onclick="openGenericModal('editProfile')"><i class="fas fa-user-edit"></i> Edit Profile</button>
+                    <button onclick="openGenericModal('addPet')"><i class="fas fa-paw"></i> Add New Pet</button>
+                    <button onclick="openGenericModal('myPets')"><i class="fas fa-folder-open"></i> My Pets</button>
+                    <button onclick="openGenericModal('settings')"><i class="fas fa-cog"></i> Settings</button>
+                </div>
+                <div class="profile-panel-footer">
+                    <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+<div class="container">
+    <div class="hero-banner">
+        <i class="fas fa-paw bg-icon"></i>
+        <h1>Our Medical Services</h1>
+        <p>From essential vaccinations to advanced surgeries, we provide the highest quality care to ensure your pet's health and happiness at every stage of life.</p>
+    </div>
+
+    <div class="security-banner">
+        <i class="fas fa-user-shield"></i>
+        <span>Security Integration: Our platform uses strict Access Controls. Only authorized veterinarians and personnel can view your pet's sensitive medical records.</span>
+    </div>
+
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="security-badge"><i class="fas fa-lock"></i> Authorized Only</div>
+            <div class="icon-wrapper" style="background: #ecfdf5; color: #10b981;"><i class="fas fa-microscope"></i></div>
+            <h3>Surgery</h3>
+            <p>Advanced surgical care including spay/neuter, soft tissue surgery, and orthopedic procedures with modern monitoring equipment.</p>
+            <a href="surgery.html" class="btn-details">Explore Surgery Options <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+            <div class="security-badge"><i class="fas fa-lock"></i> Authorized Only</div>
+            <div class="icon-wrapper" style="background: #eff6ff; color: #3b82f6;"><i class="fas fa-syringe"></i></div>
+            <h3>Vaccination</h3>
+            <p>Essential core vaccines and lifestyle-specific boosters to protect your pets from parvovirus, rabies, and more.</p>
+            <a href="vaccination.html" class="btn-details">View Vaccine Schedule <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+            <div class="security-badge"><i class="fas fa-lock"></i> Authorized Only</div>
+            <div class="icon-wrapper" style="background: #fff7ed; color: #f59e0b;"><i class="fas fa-flask"></i></div>
+            <h3>Laboratory</h3>
+            <p>Fast diagnostic testing. Our in-house lab provides blood work, parasite screening, and urinalysis in minutes.</p>
+            <a href="laboratory.html" class="btn-details">Diagnostic Services <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+            <div class="security-badge"><i class="fas fa-lock"></i> Authorized Only</div>
+            <div class="icon-wrapper" style="background: #fdf2f8; color: #db2777;"><i class="fas fa-cut"></i></div>
+            <h3>Grooming</h3>
+            <p>Pamper your pet with professional grooming, therapeutic baths, and breed-specific styling.</p>
+            <a href="grooming.html" class="btn-details">Book a Spa Day <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+            <div class="security-badge"><i class="fas fa-lock"></i> Authorized Only</div>
+            <div class="icon-wrapper" style="background: #f5f3ff; color: #8b5cf6;"><i class="fas fa-video"></i></div>
+            <h3>E-Consultant</h3>
+            <p>Connect with our licensed veterinarians via video call for quick advice and prescriptions from home.</p>
+            <a href="e-consult.html" class="btn-details">Start Online Chat <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+            <div class="security-badge"><i class="fas fa-lock"></i> Authorized Only</div>
+            <div class="icon-wrapper" style="background: #f0fdfa; color: #14b8a6;"><i class="fas fa-tooth"></i></div>
+            <h3>Dental Care</h3>
+            <p>Preventive dental cleaning and oral surgery to ensure your pet's teeth and gums stay healthy.</p>
+            <a href="#" class="btn-details">Oral Health Info <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <div class="services-grid" id="dynamic-services-grid"></div>
+
+    <div class="cta-box">
+        <h2>Don't see what you're looking for?</h2>
+        <p>Our clinic offers many specialized treatments. Give us a call or book a general checkup today.</p>
+        <a href="appointment.html" class="book-btn">Book an Appointment Now</a>
+    </div>
+</div>
+  
+<script>
+ // --- STORAGE LOGIC ---
+    let myPets = JSON.parse(localStorage.getItem('vetify_pets')) || [{ name: "Maximus", species: "Dog", age: 5 }];
+    let userProfile = JSON.parse(localStorage.getItem('vetify_user')) || { name: "Mark Bryan Brade", role: "Premium Client" };
+
+    function syncData() {
+        localStorage.setItem('vetify_pets', JSON.stringify(myPets));
+        localStorage.setItem('vetify_user', JSON.stringify(userProfile));
+        document.getElementById('top-name').innerText = userProfile.name;
+        document.getElementById('panel-name').innerText = userProfile.name;
+        document.getElementById('top-role').innerText = userProfile.role;
+        document.getElementById('panel-role').innerText = userProfile.role;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        syncData();
+        const trigger = document.getElementById('profile-trigger');
+        const dropdown = document.getElementById('profile-dropdown');
+        trigger.addEventListener('click', (e) => { e.stopPropagation(); dropdown.classList.toggle('show'); });
+        document.addEventListener('click', () => dropdown.classList.remove('show'));
+        document.getElementById('logoutBtn').addEventListener('click', () => { if(confirm('Logout?')) window.location.reload(); });
+        if(localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-theme');
+    });
+
+    const overlay = document.getElementById('modalOverlay');
+    const mBody = document.getElementById('modalBody');
+
+    function openGenericModal(type) {
+        overlay.style.display = 'flex';
+        let content = '';
+
+        if (type === 'editProfile') {
+            content = `<h2>Edit Profile</h2><div class="modal-form">
+                <label>Full Name</label><input type="text" id="editName" value="${userProfile.name}">
+                <label>Role / Status</label><input type="text" id="editRole" value="${userProfile.role}">
+                <button class="btn-main" onclick="saveProfile()">Save Changes</button></div>`;
+        } else if (type === 'addPet') {
+            content = `<h2>Add New Pet</h2><div class="modal-form">
+                <label>Pet Name</label><input type="text" id="pName" placeholder="e.g. Buddy">
+                <label>Species</label><select id="pSpec"><option>Dog</option><option>Cat</option><option>Bird</option></select>
+                <label>Age</label><input type="number" id="pAge" placeholder="0">
+                <button class="btn-main" onclick="addPet()">Add Pet</button></div>`;
+        } else if (type === 'myPets') {
+            let petList = myPets.map((p, i) => `
+                <div class="settings-row">
+                    <div><b>${p.name}</b><br><small>${p.species} • ${p.age} yrs</small></div>
+                    <button class="btn-data" style="flex:none; width:40px; color:var(--danger);" onclick="delPet(${i})"><i class="fas fa-trash"></i></button>
+                </div>`).join('');
+            content = `<h2>My Pets</h2><div style="margin-top:15px; max-height:300px; overflow-y:auto;">${petList || 'No pets found.'}</div>`;
+        } else if (type === 'settings') {
+            const isDark = document.body.classList.contains('dark-theme') ? 'checked' : '';
+            content = `
+                <h2 style="margin-bottom: 20px;">System Settings</h2>
+                <div class="settings-row">
+                    <div class="settings-info"><h4>Dark Mode</h4><p>Change appearance to dark theme</p></div>
+                    <label class="switch"><input type="checkbox" onchange="toggleTheme()" ${isDark}><span class="slider"></span></label>
+                </div>
+                <div class="settings-row">
+                    <div class="settings-info"><h4>Compact View</h4><p>Optimize tables for smaller screens</p></div>
+                    <label class="switch"><input type="checkbox" onchange="alert('Compact view enabled')"><span class="slider"></span></label>
+                </div>
+                <div class="settings-row">
+                    <div class="settings-info"><h4>Push Notifications</h4><p>Receive appointment reminders</p></div>
+                    <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                </div>
+                <div class="data-actions">
+                    <button class="btn-data" onclick="exportData()"><i class="fas fa-file-download"></i> Export JSON</button>
+                    <button class="btn-data" style="color: var(--danger)" onclick="requestDel()"><i class="fas fa-trash-alt"></i> Delete Data</button>
+                </div>`;
+        }
+        mBody.innerHTML = content;
+    }
+
+    // --- ACTIONS ---
+    function saveProfile() {
+        userProfile.name = document.getElementById('editName').value;
+        userProfile.role = document.getElementById('editRole').value;
+        syncData(); closeModal();
+    }
+    function addPet() {
+        const n = document.getElementById('pName').value, s = document.getElementById('pSpec').value, a = document.getElementById('pAge').value;
+        if(n && a) { myPets.push({name: n, species: s, age: a}); syncData(); openGenericModal('myPets'); }
+    }
+    function delPet(i) { if(confirm('Delete pet?')) { myPets.splice(i,1); syncData(); openGenericModal('myPets'); } }
+    function closeModal() { overlay.style.display = 'none'; }
+    function toggleTheme() { document.body.classList.toggle('dark-theme'); localStorage.setItem('theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light'); }
+    function exportData() { alert('Data exported to JSON'); }
+    function requestDel() { if(confirm('Wipe data?')) { localStorage.clear(); location.reload(); } }
+
+    window.addEventListener('scroll', () => {
+        const h = document.querySelector('.main-header');
+        window.scrollY > 50 ? h.classList.add('scrolled') : h.classList.remove('scrolled');
+    });
+// --- SERVICES RENDER ---
+const serviceThemeMap = {
+    "Surgery": { icon: "fa-microscope", bg: "#ecfdf5", color: "#10b981", link: "surgery.html" },
+    "Vaccination": { icon: "fa-syringe", bg: "#eff6ff", color: "#3b82f6", link: "vaccination.html" },
+    "Laboratory": { icon: "fa-flask", bg: "#fff7ed", color: "#f59e0b", link: "laboratory.html" },
+    "Grooming": { icon: "fa-cut", bg: "#fdf2f8", color: "#db2777", link: "grooming.html" },
+    "E-Consultant": { icon: "fa-video", bg: "#f5f3ff", color: "#8b5cf6", link: "e-consult.html" },
+    "Dental Care": { icon: "fa-tooth", bg: "#f0fdfa", color: "#14b8a6", link: "dental.html" },
+    "default": { icon: "fa-paw", bg: "#f1f5f9", color: "#64748b", link: "appointment.html" }
+};
+
+function renderClientServices() {
+    const grid = document.getElementById('dynamic-services-grid');
+    if (!grid) return;
+    const services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+    if (services.length === 0) return;
+
+    grid.innerHTML = services.map(service => {
+        const theme = serviceThemeMap[service.name] || serviceThemeMap["default"];
+        return `
+            <div class="service-card">
+                <div class="security-badge"><i class="fas fa-lock"></i> Authorized Only</div>
+                <div class="icon-wrapper" style="background: ${theme.bg}; color: ${theme.color};">
+                    <i class="fas ${theme.icon}"></i>
+                </div>
+                <h3>${service.name}</h3>
+                <p>${service.description}</p>
+                <a href="${theme.link}" class="btn-details">Book ${service.name} <i class="fas fa-arrow-right"></i></a>
+            </div>
+        `;
+    }).join('');
+}
+
+window.onload = renderClientServices;
+</script>
+</body>
+</html>

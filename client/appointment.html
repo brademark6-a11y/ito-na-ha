@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | VETIFY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+       /* --- 1. GLOBAL VARIABLES --- 
+       Dito mo babaguhin ang main colors ng site. 
+    -------------------------------------------------- */
+    :root { 
+        --primary-blue: #38bdf8; 
+        --secondary-blue: #0ea5e9;  
+        --brand-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #38bdf8); /* Nadagdag para sa btn-main */
+        --bg-grey: #f8fafc; 
+        --text-main: #1e293b; 
+        --text-muted: #64748b;
+        --glass-white: rgba(255, 255, 255, 0.9); 
+        --card-bg: #ffffff;  
+        --border-color: rgba(0,0,0,0.06);   
+        --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); 
+        --dark-text: #1e293b;
+        --danger: #991b1b;
+        --primary: #0ea5e9; --secondary: #38bdf8; --light-blue-bg: #f0f9ff;
+            --success: #10b981; --bg-light: #f8fafc; --text-dark: #1e293b;
+            --text-muted: #64748b; --glass: rgba(255,255,255,0.85);
+            --brand-gradient: linear-gradient(135deg,#38bdf8 0%,#818cf8 100%);
+            --dark-text: #1e293b; --danger: #991b1b; --card-bg: #ffffff;
+            --border-color: #e2e8f0; --bg-grey: #f8fafc;
+    }
+
+    /* --- 2. DARK THEME OVERRIDES --- 
+       Awtomatikong magpapalit ang kulay ng variables kapag active ang .dark-theme
+    -------------------------------------------------- */
+    .dark-theme {
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --card-bg: #1e293b;
+        --bg-grey: #0f172a; /* Inayos ko para mas dark kesa sa light mode */
+        --border-color: rgba(255, 255, 255, 0.1);
+        --dark-text: #f1f5f9;
+        --glass-white: rgba(30, 41, 59, 0.9);
+    }
+
+    /* --- 3. BASE STYLES --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {  
+        font-family: 'Plus Jakarta Sans', sans-serif;  
+        background-color: var(--bg-grey); 
+        color: var(--text-main); 
+        padding-bottom: 50px; 
+        transition: background 0.3s ease; /* Para smooth ang paglipat sa dark mode */
+    }
+
+    /* --- 4. ANIMATIONS --- */
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    @keyframes slideDown { 
+        from { opacity: 0; transform: translateY(-10px); } 
+        to { opacity: 1; transform: translateY(0); } 
+    }
+
+   /* --- 5. HEADER & NAVBAR --- */
+    .main-header { position: sticky; top: 0; z-index: 2000; transition: all 0.4s ease; padding: 20px 0; background: var(--glass-white); backdrop-filter: blur(10px); }
+    .header-content { display: flex; justify-content: space-between; align-items: center; padding: 0 25px; height: 50px; max-width: 1400px; margin: 0 auto; }
+    .logo-box img { width: 140px; }
+    
+   /* Base style ng bawat link sa navbar */
+.navbar a { 
+    text-decoration: none; 
+    color: var(--text-muted); 
+    font-weight: 700; 
+    font-size: 13px; 
+    padding: 8px 18px; 
+    border-radius: 50px; 
+    transition: all 0.3s ease; 
+    background: transparent;
+    display: inline-block;
+}
+
+/* Highlight para sa Active link at kapag tinitapatan ng mouse (Hover) */
+.navbar a.active, 
+.navbar a:hover { 
+    background: var(--brand-gradient); 
+    background-size: 200% 200%; 
+    animation: gradientMove 5s ease infinite; 
+    color: white !important; 
+    box-shadow: 0 4px 15px rgba(129, 140, 248, 0.3);
+}
+
+
+    /* --- 6. PROFILE BUTTON & DROPDOWN --- */
+    .profile-wrapper { position: relative; }
+    .profile-btn { display: flex; align-items: center; gap: 12px; background: transparent; border: none; cursor: pointer; }
+    .profile-info { text-align: right; line-height: 1.2; }
+    .profile-info p { font-size: 13px; font-weight: 800; margin: 0; color: var(--dark-text); }
+    .profile-info span { font-size: 11px; font-weight: 700; color: var(--secondary-blue); }
+    
+    .profile-avatar { width: 42px; height: 42px; border-radius: 14px; background: rgba(56,189,248,0.15); color: var(--secondary-blue); display: flex; align-items: center; justify-content: center; border: 1.5px solid rgba(56,189,248,0.3); transition: 0.3s; }
+    .profile-avatar.large { width: 50px; height: 50px; border-radius: 16px; font-size: 20px; }
+    .profile-btn:hover .profile-avatar { background: var(--secondary-blue); color: white; }
+
+    .profile-panel { position: absolute; right: 0; top: calc(100% + 16px); width: 260px; background: var(--card-bg); border-radius: 20px; box-shadow: 0 20px 50px rgba(15,42,68,0.15); border: 1px solid var(--border-color); display: none; overflow: hidden; }
+    .profile-panel.show { display: block; animation: slideDown 0.25s ease; }
+    .profile-panel-header { display: flex; gap: 12px; padding: 18px; border-bottom: 1px solid var(--border-color); align-items: center; }
+    .profile-panel-body { padding: 12px; }
+    .profile-panel-body button { width: 100%; background: transparent; border: none; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.2s; color: var(--dark-text); }
+    .profile-panel-body button:hover { background: #f1f9ff; color: var(--secondary-blue); }
+    
+    .profile-panel-footer { padding: 12px; border-top: 1px solid var(--border-color); }
+    .logout-btn { width: 100%; background: #fee2e2; color: #991b1b; border: none; padding: 12px; border-radius: 12px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+    /* --- 7. MODALS --- */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 3000; }
+    .modal-content { background: var(--card-bg); width: 90%; max-width: 500px; padding: 30px; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); position: relative; animation: slideDown 0.3s ease; }
+    .modal-close { position: absolute; top: 20px; right: 20px; background: var(--bg-grey); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; color: var(--text-muted); z-index: 10; }
+    
+    .modal-form { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+    .modal-form label { font-weight: 700; font-size: 14px; color: var(--dark-text); }
+    .modal-form input, .modal-form select { padding: 12px; border: 1px solid var(--border-color); border-radius: 10px; font-family: inherit; background: var(--bg-grey); color: var(--dark-text); width: 100%; }
+
+    /* --- 8. SETTINGS UI & TOGGLES --- */
+    .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color); }
+    .settings-info h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .settings-info p { font-size: 11px; color: var(--text-muted); }
+    
+    .switch { position: relative; display: inline-block; width: 42px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px; }
+    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--secondary-blue); }
+    input:checked + .slider:before { transform: translateX(18px); }
+
+    /* --- 9. ACTION BUTTONS --- */
+    .data-actions { display: flex; gap: 10px; margin-top: 20px; }
+    
+    .btn-data { flex: 1; padding: 12px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--bg-grey); font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--dark-text); transition: 0.2s; }
+    .btn-data:hover { background: #e2e8f0; border-color: #cbd5e1; }
+
+    .btn-main { 
+        background: var(--brand-gradient); 
+        background-size: 200% 200%; 
+        animation: gradientMove 5s ease infinite; 
+        color: white; 
+        padding: 14px 25px; 
+        border-radius: 50px; 
+        border: none; 
+        font-weight: 700; 
+        cursor: pointer; 
+        width: 100%; 
+        transition: transform 0.2s ease;
+    }
+    .btn-main:active { transform: scale(0.98); }
+        /* Your booking page styles (unchanged) */
+        .container{max-width:1100px;margin:40px auto;padding:0 20px 50px}
+        .steps-container{display:flex;justify-content:space-between;margin-bottom:40px;padding:0 10px}
+        .step-item{display:flex;flex-direction:column;align-items:center;position:relative;flex:1}
+        .step-item:not(:last-child)::after{content:'';position:absolute;top:20px;left:50%;width:100%;height:2px;background:#e2e8f0;z-index:1;transition:.4s}
+        .step-circle{width:40px;height:40px;border-radius:50%;background:#fff;border:3px solid #e2e8f0;display:flex;align-items:center;justify-content:center;font-weight:800;z-index:2;color:var(--text-muted);transition:.4s}
+        .step-item.active .step-circle{border-color:var(--primary);color:var(--primary);background:#f0f9ff}
+        .step-item.completed .step-circle{background:var(--brand-gradient);background-size:200% 200%;animation:gradientMove 3s ease infinite;border-color:transparent;color:#fff}
+        .step-item.completed::after{background:var(--primary)}
+        .step-label{font-size:10px;font-weight:800;margin-top:10px;text-transform:uppercase;color:var(--text-muted)}
+        .booking-card{background:#fff;border-radius:30px;box-shadow:0 20px 50px rgba(0,0,0,.05);overflow:hidden;display:grid;grid-template-columns:1fr 340px;border:1px solid #f1f5f9}
+        .form-side{padding:40px}
+        .summary-side{padding:40px;background:#f8fafc;border-left:1px solid #f1f5f9}
+        .step-section{display:none}
+        .step-section.active{display:block;animation:fadeIn .4s ease}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .selection-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:20px}
+        .card-select{border:1px solid #e2e8f0;padding:25px;border-radius:20px;cursor:pointer;transition:all .3s ease;background:#fff;text-align:left;display:flex;flex-direction:column;gap:8px}
+        .card-select:hover{border-color:#0ea5e9;box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}
+        .card-select.selected{border-color:#0ea5e9;background:#f0f9ff;box-shadow:inset 0 0 0 1px #0ea5e9}
+        .card-select i{font-size:24px;color:#0ea5e9;margin-bottom:5px}
+        .card-select h4{font-size:18px;font-weight:700;color:#1e293b}
+        .card-select p{font-size:14px;color:#64748b;line-height:1.5}
+     
+
+/* Container para sa Doctor Grid */
+#doctorOptionsContainer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Dalawang column gaya ng services */
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Card Style para sa Doctor */
+#doctorOptionsContainer .card-select {
+    border: 2px solid #f1f5f9;
+    padding: 25px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Hover effect */
+#doctorOptionsContainer .card-select:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(14, 165, 233, 0.1);
+}
+
+/* Style kapag SELECTED na ang Doctor */
+#doctorOptionsContainer .card-select.selected {
+    border-color: var(--primary);
+    background: #f0f9ff;
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+/* Icon Style (Bilog na may icon sa loob) */
+#doctorOptionsContainer .card-select i {
+    font-size: 24px;
+    color: var(--primary);
+    background: #f0f9ff;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-bottom: 5px;
+    transition: 0.3s;
+}
+
+/* Kapag selected, magbabaligtad ang kulay ng icon */
+#doctorOptionsContainer .card-select.selected i {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+/* Doctor Name and Specialization */
+#doctorOptionsContainer .card-select h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark-text);
+}
+
+#doctorOptionsContainer .card-select p {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+        .form-group{margin-bottom:20px;position:relative}
+        label{display:block;font-weight:700;font-size:12px;margin-bottom:8px;color:var(--text-muted);text-transform:uppercase}
+        input,select{width:100%;padding:12px 15px;border-radius:12px;border:1.5px solid #e2e8f0;outline:none;transition:.3s}
+        input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(14,165,233,.1)}
+        .consent-section{margin-top:25px;padding:15px;background:#f0f9ff;border-radius:15px;border:1px solid #bae6fd}
+        .checkbox-container{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:13px;color:var(--text-dark);font-weight:500}
+        .checkbox-container input{width:auto;margin-top:3px;cursor:pointer}
+        .withdrawal-note{display:block;margin-top:10px;font-size:11px;color:var(--text-muted);font-style:italic}
+        .btn-container{display:flex;gap:15px;margin-top:30px;justify-content:flex-end}
+        .btn{padding:12px 30px;border-radius:50px;font-weight:800;cursor:pointer;border:none;transition:.3s;min-width:160px}
+        .btn-next{background:var(--brand-gradient);background-size:200% 200%;animation:gradientMove 4s ease infinite;color:#fff;box-shadow:0 4px 15px rgba(56,189,248,.4)}
+        .btn-back{background:#f1f5f9;color:var(--text-muted)}
+        .summary-item{margin-bottom:20px}
+        .sum-label{font-size:10px;font-weight:800;color:var(--text-muted);text-transform:uppercase}
+        .sum-value{font-size:14px;font-weight:700;color:var(--text-dark);margin-top:2px}
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <a href="#" class="logo-box">
+                <img src="https://api.builder.io/api/v1/image/assets/TEMP/601e7ce376ebc12baea701438bda54aa021f45c3" alt="VETIFY">
+            </a>
+            <nav class="navbar">
+                <a href="homepage.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="appointment.html" class="active">Appointments</a>
+                <a href="services.html" >Services</a>
+                <a href="about us.html">About Us</a>
+            </nav>
+             <div class="profile-wrapper">
+            <button class="profile-btn" id="profile-trigger">
+                <div class="profile-info">
+                    <p id="top-name">Mark Bryan Brade</p>
+                    <span id="top-role">Premium Client</span>
+                </div>
+                <div class="profile-avatar"><i class="fas fa-user"></i></div>
+            </button>
+
+            <div class="profile-panel" id="profile-dropdown">
+                <div class="profile-panel-header">
+                    <div class="profile-avatar large"><i class="fas fa-user"></i></div>
+                    <div><h4 id="panel-name">Mark Bryan Brade</h4><small id="panel-role">Premium Client</small></div>
+                </div>
+                <div class="profile-panel-body">
+                    <button onclick="openGenericModal('editProfile')"><i class="fas fa-user-edit"></i> Edit Profile</button>
+                    <button onclick="openGenericModal('addPet')"><i class="fas fa-paw"></i> Add New Pet</button>
+                    <button onclick="openGenericModal('myPets')"><i class="fas fa-folder-open"></i> My Pets</button>
+                    <button onclick="openGenericModal('settings')"><i class="fas fa-cog"></i> Settings</button>
+                </div>
+                <div class="profile-panel-footer">
+                    <button class="logout-btn" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+    <div class="container">
+        <div class="steps-container">
+            <div class="step-item active" id="step1-nav"><div class="step-circle">1</div><span class="step-label">Owner</span></div>
+            <div class="step-item" id="step2-nav"><div class="step-circle">2</div><span class="step-label">Pet Info</span></div>
+            <div class="step-item" id="step3-nav"><div class="step-circle">3</div><span class="step-label">Service</span></div>
+            <div class="step-item" id="step4-nav"><div class="step-circle">4</div><span class="step-label">Doctor</span></div>
+            <div class="step-item" id="step5-nav"><div class="step-circle">5</div><span class="step-label">Schedule</span></div>
+        </div>
+
+        <div class="booking-card">
+            <div class="form-side">
+                <form id="multiStepForm">
+                    <div class="step-section active" id="step1">
+                        <h2 style="color: #0ea5e9;">Owner Details</h2>
+                        <p style="margin-bottom:20px; color:var(--text-muted)">Please provide your contact information.</p>
+                        <div class="form-group"><label>Full Name</label><input type="text" id="ownerName" placeholder="Enter your name" oninput="updateSummary()"></div>
+                        <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="example@email.com" oninput="updateSummary()"></div>
+                    </div>
+           <div class="step-section" id="step2">
+    <h2 style="color: #0ea5e9;">Pet Profile</h2>
+    <div class="form-group">
+        <label>Pet Name</label>
+        <select id="petName" onchange="autoFillSpecies()">
+            <option value="">-- Choose a Registered Pet --</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Species</label>
+        <input type="text" id="species" readonly placeholder="Auto-filled">
+    </div>
+</div>
+
+                    <div class="step-section" id="step3">
+                        <h2 style="color: #0ea5e9;">Select Service</h2>
+                        <div class="selection-grid">
+                            <div class="card-select" onclick="selectType('General Checkup', this)">
+                                <i class="fas fa-stethoscope"></i><h4>General Checkup</h4><p>Routine physical exam.</p>
+                            </div>
+                            <div class="card-select" onclick="selectType('Vaccination', this)">
+                                <i class="fas fa-syringe"></i><h4>Vaccination</h4><p>Booster shots and rabies.</p>
+                            </div>
+                            <div class="card-select" onclick="selectType('Grooming', this)">
+                                <i class="fas fa-cut"></i><h4>Full Grooming</h4><p>Bath and haircut.</p>
+                            </div>
+                            <div class="card-select" onclick="selectType('Surgery', this)">
+                                <i class="fas fa-heart-pulse"></i><h4>Surgery/Spay</h4><p>Surgical procedures.</p>
+                            </div>
+                        </div>
+                    </div>
+                      <div class="step-section" id="step4">
+                    <h2 style="color: var(--primary);">Choose Doctor</h2>
+                   <div id="doctorOptionsContainer"></div>
+                        </div>
+                
+                    <div class="step-section" id="step5">
+                        <h2 style="color: #0ea5e9;">Pick Schedule</h2>
+                        <div class="form-group">
+                            <label>Preferred Date</label>
+                            <input type="date" id="date" onchange="updateSummary()" onclick="this.showPicker()">
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Time</label>
+                            <input type="time" id="time" onchange="updateSummary()" onclick="this.showPicker()">
+                        </div>
+
+                        <div class="consent-section">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="dataConsent">
+                                <span>I agree to the processing of my personal data for appointment purposes.</span>
+                            </label>
+                            <span class="withdrawal-note">You can modify or withdraw your consent anytime by contacting us.</span>
+                        </div>
+                    </div>
+
+                    <div class="btn-container">
+                        <button type="button" class="btn btn-back" id="backBtn" style="display:none;" onclick="changeStep(-1)">Back</button>
+                        <button type="button" class="btn btn-next" id="nextBtn" onclick="changeStep(1)">Next Step</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="summary-side">
+                <h3 style="color:var(--primary); margin-bottom:25px;">Live Summary</h3>
+                <div class="summary-item"><div class="sum-label">Owner</div><div class="sum-value" id="sumOwner">—</div></div>
+                <div class="summary-item"><div class="sum-label">Email</div><div class="sum-value" id="sumEmail">—</div></div>
+                <div class="summary-item"><div class="sum-label">Pet</div><div class="sum-value" id="sumPet">—</div></div>
+                <div class="summary-item"><div class="sum-label">Service Type</div><div class="sum-value" id="sumType">—</div></div>
+                <div class="summary-item"><div class="sum-label">Assigned Doctor</div><div class="sum-value" id="sumDoc">—</div></div>
+                <div class="summary-item"><div class="sum-label">Appointment</div><div class="sum-value" id="sumSchedule">—</div></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+// 1. GLOBAL VARIABLES & STORAGE
+let currentStep = 1;
+let selectedService = "";
+let selectedDoctor = "";
+
+let myPets = JSON.parse(localStorage.getItem('vetify_pets')) || [{ name: "Maximus", species: "Dog", age: 5 }];
+let userProfile = JSON.parse(localStorage.getItem('vetify_user')) || { name: "Mark Bryan Brade", role: "Premium Client" };
+
+// 2. CORE FUNCTIONS
+function syncData() {
+    localStorage.setItem('vetify_pets', JSON.stringify(myPets));
+    localStorage.setItem('vetify_user', JSON.stringify(userProfile));
+    
+    if(document.getElementById('top-name')) document.getElementById('top-name').innerText = userProfile.name;
+    if(document.getElementById('panel-name')) document.getElementById('panel-name').innerText = userProfile.name;
+    if(document.getElementById('top-role')) document.getElementById('top-role').innerText = userProfile.role;
+    if(document.getElementById('panel-role')) document.getElementById('panel-role').innerText = userProfile.role;
+}
+
+function loadPetsToAppointment() {
+    const petSelect = document.getElementById('petName');
+    if (!petSelect) return;
+
+    petSelect.innerHTML = '<option value="">-- Choose a Registered Pet --</option>';
+    
+    myPets.forEach(pet => {
+        const option = document.createElement('option');
+        option.value = pet.name;
+        option.textContent = pet.name;
+        option.setAttribute('data-species', pet.species); 
+        petSelect.appendChild(option);
+    });
+}
+
+function autoFillSpecies() {
+    const petSelect = document.getElementById('petName');
+    const speciesInput = document.getElementById('species');
+    if (!petSelect || !speciesInput) return;
+
+    const selectedOption = petSelect.options[petSelect.selectedIndex];
+    const species = selectedOption.getAttribute('data-species');
+    
+    speciesInput.value = species || "";
+    updateSummary();
+}
+
+// PINAGSAMA AT NILINIS NA DOCTOR LOADING (CONNECTED SA STORAGE)
+function loadDoctorsForBooking() {
+    const container = document.getElementById('doctorOptionsContainer');
+    if (!container) return;
+
+    // Kukunin ang data sa localStorage (Shared with Dashboard)
+    const savedDoctors = JSON.parse(localStorage.getItem('vetify_doctors')) || [
+        { name: "Sotero", spec: "General Veterinarian", icon: "fa-user-md" },
+        { name: "Santos", spec: "Pet Surgeon", icon: "fa-user-doctor" }
+    ];
+    
+    container.innerHTML = ''; 
+
+    savedDoctors.forEach(doc => {
+        const docItem = document.createElement('div');
+        docItem.className = 'card-select';
+        
+        if (selectedDoctor === `Dr. ${doc.name}`) {
+            docItem.classList.add('selected');
+        }
+
+        docItem.onclick = () => {
+            document.querySelectorAll('#doctorOptionsContainer .card-select').forEach(c => c.classList.remove('selected'));
+            docItem.classList.add('selected');
+            selectedDoctor = `Dr. ${doc.name}`; 
+            updateSummary();
+        };
+
+        const iconClass = doc.icon || "fa-user-md";
+
+        docItem.innerHTML = `
+            <i class="fas ${iconClass}"></i>
+            <h4>Dr. ${doc.name}</h4>
+            <p>${doc.spec}</p>
+        `;
+        container.appendChild(docItem);
+    });
+}
+
+// 3. NAVIGATION & STEPS
+function changeStep(n) {
+    if (n === 1) {
+        if (currentStep === 1 && !document.getElementById('ownerName').value) return alert("Please input your name.");
+        if (currentStep === 2 && !document.getElementById('petName').value) return alert("Please select a pet.");
+        if (currentStep === 3 && !selectedService) return alert("Please select a service.");
+        if (currentStep === 4 && !selectedDoctor) return alert("Please choose a veterinarian.");
+    }
+
+    if (currentStep === 5 && n === 1) {
+        if (!document.getElementById('dataConsent').checked) {
+            return Swal.fire({ icon: 'error', title: 'Consent Required', text: 'Agree to terms first.' });
+        }
+        return saveAppointment();
+    }
+
+    const sections = document.querySelectorAll('.step-section');
+    const items = document.querySelectorAll('.step-item');
+
+    sections[currentStep-1].classList.remove('active');
+    items[currentStep-1].classList.remove('active');
+    
+    if(n === 1) items[currentStep-1].classList.add('completed');
+    else items[currentStep-2].classList.remove('completed');
+
+    currentStep += n;
+    sections[currentStep-1].classList.add('active');
+    items[currentStep-1].classList.add('active');
+
+    document.getElementById('backBtn').style.display = currentStep === 1 ? 'none' : 'block';
+    document.getElementById('nextBtn').innerText = currentStep === 5 ? 'Book Now' : 'Next Step';
+}
+
+// 4. SELECTIONS & SUMMARY
+function selectType(val, el) {
+    selectedService = val;
+    document.querySelectorAll('.card-select').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    updateSummary();
+}
+
+function updateSummary() {
+    if(!document.getElementById('sumOwner')) return;
+
+    document.getElementById('sumOwner').innerText = document.getElementById('ownerName').value || "—";
+    document.getElementById('sumEmail').innerText = document.getElementById('email').value || "—";
+    
+    const pet = document.getElementById('petName').value;
+    const spec = document.getElementById('species').value;
+    document.getElementById('sumPet').innerText = pet ? `${pet} (${spec})` : "—";
+    
+    document.getElementById('sumType').innerText = selectedService || "—";
+    document.getElementById('sumDoc').innerText = selectedDoctor || "—";
+    
+    const d = document.getElementById('date').value;
+    const t = document.getElementById('time').value;
+    document.getElementById('sumSchedule').innerText = (d || t) ? `${d} at ${t}` : "—";
+}
+
+function saveAppointment() {
+    const dateVal = document.getElementById('date').value;
+    const timeVal = document.getElementById('time').value;
+    const ownerVal = document.getElementById('ownerName').value;
+    const petVal = document.getElementById('petName').value;
+
+    if (!dateVal || !timeVal || !ownerVal || !petVal) {
+        return Swal.fire({ icon: 'error', title: 'Wait!', text: 'Please complete all steps before booking.' });
+    }
+
+    const appointments = JSON.parse(localStorage.getItem('vetify_appointments') || '[]');
+
+    const newRecord = {
+        id: "APP-" + Date.now(), 
+        ownerName: ownerVal,
+        petName: petVal,
+        email: document.getElementById('email').value || 'No Email',
+        service: selectedService || 'General Consultation',
+        doctor: selectedDoctor || 'Unassigned',
+        date: dateVal,
+        time: timeVal,
+        status: 'Pending'
+    };
+
+    appointments.push(newRecord);
+    localStorage.setItem('vetify_appointments', JSON.stringify(appointments));
+
+    Swal.fire({ 
+        icon: 'success', 
+        title: 'Booked!', 
+        text: 'Your request is sent to the admin.' 
+    }).then(() => {
+        window.location.href = "dashboard.html"; 
+    });
+}
+
+// 5. INITIALIZATION
+document.addEventListener('DOMContentLoaded', () => {
+    syncData();
+    loadPetsToAppointment(); 
+    loadDoctorsForBooking();
+
+    const currentPath = window.location.pathname.split("/").pop();
+    const navLinks = document.querySelectorAll('.navbar a');
+    navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPath) link.classList.add('active');
+    });
+
+    const trigger = document.getElementById('profile-trigger');
+    const dropdown = document.getElementById('profile-dropdown');
+    if(trigger && dropdown) {
+        trigger.addEventListener('click', (e) => { 
+            e.stopPropagation(); 
+            dropdown.classList.toggle('show'); 
+        });
+        document.addEventListener('click', () => dropdown.classList.remove('show'));
+    }
+
+    if(localStorage.getItem('theme') === 'dark') document.body.classList.add('dark-theme');
+    
+    window.addEventListener('scroll', () => {
+        const h = document.querySelector('.main-header');
+        if(h) window.scrollY > 50 ? h.classList.add('scrolled') : h.classList.remove('scrolled');
+    });
+});
+
+// --- MODAL FUNCTIONS (UNCHANGED) ---
+const overlay = document.getElementById('modalOverlay');
+const mBody = document.getElementById('modalBody');
+
+function openGenericModal(type) {
+    overlay.style.display = 'flex';
+    let content = '';
+    if (type === 'editProfile') {
+        content = `<h2>Edit Profile</h2><div class="modal-form">
+            <label>Full Name</label><input type="text" id="editName" value="${userProfile.name}">
+            <label>Role / Status</label><input type="text" id="editRole" value="${userProfile.role}">
+            <button class="btn-main" onclick="saveProfile()">Save Changes</button></div>`;
+    } else if (type === 'addPet') {
+        content = `<h2>Add New Pet</h2><div class="modal-form">
+            <label>Pet Name</label><input type="text" id="pName" placeholder="e.g. Buddy">
+            <label>Species</label><select id="pSpec"><option>Dog</option><option>Cat</option><option>Bird</option></select>
+            <label>Age</label><input type="number" id="pAge" placeholder="0">
+            <button class="btn-main" onclick="addPet()">Add Pet</button></div>`;
+    } else if (type === 'myPets') {
+        let petList = myPets.map((p, i) => `
+            <div class="settings-row" style="display:flex; justify-content:space-between; align-items:center; padding:10px; border-bottom:1px solid var(--border-color);">
+                <div><b>${p.name}</b><br><small>${p.species} • ${p.age} yrs</small></div>
+                <button class="btn-data" style="flex:none; width:40px; color:red; border:none; background:none; cursor:pointer;" onclick="delPet(${i})"><i class="fas fa-trash"></i></button>
+            </div>`).join('');
+        content = `<h2>My Pets</h2><div style="margin-top:15px; max-height:300px; overflow-y:auto;">${petList || 'No pets found.'}</div>`;
+    }
+    mBody.innerHTML = content;
+}
+
+function saveProfile() {
+    userProfile.name = document.getElementById('editName').value;
+    userProfile.role = document.getElementById('editRole').value;
+    syncData(); closeModal();
+}
+
+function addPet() {
+    const n = document.getElementById('pName').value, s = document.getElementById('pSpec').value, a = document.getElementById('pAge').value;
+    if(n && a) { 
+        myPets.push({name: n, species: s, age: a}); 
+        syncData(); 
+        loadPetsToAppointment(); 
+        openGenericModal('myPets'); 
+    }
+}
+
+function delPet(i) { 
+    if(confirm('Delete pet?')) { 
+        myPets.splice(i,1); 
+        syncData(); 
+        loadPetsToAppointment(); 
+        openGenericModal('myPets'); 
+    } 
+}
+function closeModal() { overlay.style.display = 'none'; }
+</script>
+</body>
+</html>

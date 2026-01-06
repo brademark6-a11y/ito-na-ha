@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vetify | Interactive Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+             --primary: #0ea5e9;
+            --brand-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --sidebar-hover: rgba(255, 255, 255, 0.15);
+            --bg-body: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --danger: #ef4444;
+            --sidebar-width: 260px;
+            --topbar-height: 70px;
+            --success: #22c55e;
+            --nav-hover-bg: rgba(255, 255, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Plus Jakarta Sans", sans-serif; background-color: var(--bg-body); color: var(--text-main); display: flex; }
+
+       
+        .logo-box { display: block; padding: 50 50px 50px; text-align: center; }
+        .logo-box img { max-width: 200px; height: auto; filter: brightness(0) invert(1); }
+        
+ /* --- FIXED & STEADY SIDEBAR --- */
+.sidebar { 
+    width: var(--sidebar-width); 
+    background: var(--brand-gradient); 
+    height: 100vh; 
+    position: fixed; 
+    left: 0; 
+    top: 0; 
+    padding: 30px 20px; 
+    z-index: 1000; 
+}
+
+/* Isang beses lang dapat ang definition nito */
+.nav-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    margin: 25px 0 10px 10px; /* Inayos ang margin para pantay sa icons */
+    letter-spacing: 1px;
+}
+
+.sidebar-nav a { 
+    display: flex; 
+    align-items: center; 
+    gap: 14px; 
+    padding: 12px 16px; 
+    color: rgba(255, 255, 255, 0.9); 
+    text-decoration: none; 
+    border-radius: 12px; 
+    font-weight: 600; 
+    font-size: 14px; 
+    margin-bottom: 5px; 
+    
+    /* FIX: Transition background/color lang, wag 'all' */
+    transition: background 0.2s ease, color 0.2s ease;
+    
+    /* FIX: Space reservation */
+    border: 1px solid transparent; 
+    box-sizing: border-box; 
+}
+
+.sidebar-nav a i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+    flex-shrink: 0; /* Para hindi mapitpit ang icon */
+}
+
+/* --- NO-DANCE HOVER & ACTIVE STATE --- */
+.sidebar-nav a:hover, 
+.sidebar-nav a.active {
+    background: var(--nav-hover-bg);
+    color: white;
+    
+    /* FIX: Pampakapal na hindi "nanunulak" ng text */
+    text-shadow: 0.5px 0 0 white; 
+    
+    /* Border na sakto sa ni-reserve na transparent space */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Logout Special Color */
+.sidebar-nav a[onclick*="handleLogout"]:hover {
+    background: rgba(255, 71, 71, 0.2);
+    color: #ffc9c9;
+    border-color: rgba(255, 71, 71, 0.3);
+    text-shadow: 0.5px 0 0 #ffc9c9;
+}
+        .nav-label { font-size: 11px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); font-weight: 800; margin: 20px 0 10px 10px; }
+        /* --- MAIN --- */
+        .main-container { margin-left: var(--sidebar-width); width: 100%; min-height: 100vh; }
+        
+        /* FIXED TOPBAR */
+        .topbar { 
+            height: 75px; 
+            background: var(--white); 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 0 40px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .content-wrapper { padding: 40px; animation: fadeInUp 0.5s ease forwards; }
+
+        /* Queue Cards */
+        .queue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 30px; }
+        .queue-card { 
+            background: white; border-radius: 20px; padding: 24px; 
+            border: 1px solid #e2e8f0; position: relative; 
+            transition: transform 0.2s;
+        }
+        .queue-card:hover { transform: translateY(-5px); }
+        .ticket-no { 
+            position: absolute; top: 20px; right: 24px; font-weight: 800; 
+            color: var(--secondary-blue); font-size: 18px; 
+            background: #f0f9ff; padding: 5px 12px; border-radius: 10px; 
+        }
+
+        /* Forms & Buttons */
+        .btn-primary { 
+            background: var(--brand-gradient); color: white; border: none; 
+            padding: 12px 24px; border-radius: 12px; font-weight: 700; 
+            cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.3s; 
+        }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: var(--glow-light-blue); }
+
+        input, select, textarea {
+            width: 100%; padding: 12px 15px; border-radius: 12px;
+            border: 1.5px solid var(--accent-blue); background: var(--white);
+            color: var(--text-main); font-family: inherit; transition: all 0.3s ease;
+        }
+        input:focus { outline: none; border-color: var(--secondary-blue); box-shadow: 0 0 0 4px rgba(125, 211, 252, 0.3); }
+
+        /* Modals */
+        .modal-overlay { 
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); 
+            display: none; align-items: center; justify-content: center; 
+            z-index: 2000; backdrop-filter: blur(4px); 
+        }
+        .modal-content { 
+            background: white; padding: 35px; border-radius: 24px; 
+            width: 500px; max-height: 90vh; overflow-y: auto; 
+            transform: scale(0.9); opacity: 0; transition: 0.3s ease; 
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-overlay.active .modal-content { transform: scale(1); opacity: 1; }
+        .modal-label { display: block; font-size: 11px; font-weight: 800; color: #94a3b8; margin-bottom: 8px; text-transform: uppercase; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+     <aside class="sidebar">
+        <a href="#" class="logo-box"><img src="https://api.builder.io/api/v1/image/assets/TEMP/601e7ce376ebc12baea701438bda54aa021f45c3" alt="Logo"></a>
+       <nav class="sidebar-nav">
+    <p class="nav-label">Main Menu</p>
+    <a href="admin.dasboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
+    <a href="admin.appointment.html"><i class="fas fa-calendar-alt"></i> Appointments</a>
+    <a href="admin.patient.html"><i class="fas fa-folder-open"></i> Patient Records</a>
+    
+    <p class="nav-label">Management</p>
+    <a href="admin.doctor.html"><i class="fas fa-user-md"></i> Doctors</a>
+    <a href="admin.consultant.html"><i class="fas fa-comment-medical"></i> Consultations</a>
+    <a href="admin.walk-in.html"><i class="fas fa-walking"></i> Walk-ins</a>
+    <a href="admin.DataDeletion.html"><i class="fas fa-user-shield"></i> Privacy Requests</a>
+    
+    <p class="nav-label" style="margin-top: 25px;">Account</p>
+    <a href="javascript:void(0)" onclick="toggleSettingsModal()"><i class="fas fa-cog"></i> Settings & Logs</a>
+    <a href="javascript:void(0)" onclick="handleLogout()" style="color: #ffc9c9;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</nav>
+    </aside>
+
+    <div class="main-container">
+        <header class="topbar">
+            <div style="font-weight: 700; font-size: 18px;">
+                Welcome, <span id="welcome-name" style="color:var(--primary)">Administrator</span>
+            </div>
+            
+            <div style="display:flex; align-items:center; gap:12px; cursor: pointer;" onclick="openAdminModal()">
+                <div style="text-align:right">
+                    <p id="topbar-name" style="font-size:14px; font-weight:800; margin-bottom: 2px;">Admin User</p>
+                    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 5px;">
+                        <span style="width: 8px; height: 8px; background: var(--success); border-radius: 50%;"></span>
+                        <small id="topbar-role" style="color: var(--text-muted); font-weight: 600; font-size: 11px;">Clinic Manager</small>
+                    </div>
+                </div>
+                <div id="topbar-initials" style="width:45px; height:45px; background:var(--brand-gradient); border-radius:12px; color:white; display:flex; align-items:center; justify-content:center; font-weight:800; font-size: 16px; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);">
+                    AD
+                </div>
+            </div>
+        </header>
+
+        <div class="modal-overlay" id="adminEditModal">
+            <div class="modal-content" style="max-width: 450px;">
+                <h3 style="margin-bottom: 20px;"><i class="fas fa-user-cog"></i> Edit Admin Profile</h3>
+                <label class="modal-label">Full Name</label>
+                <input type="text" id="input-admin-name" class="styled-input" style="margin-bottom: 15px;">
+                <label class="modal-label">Role / Position</label>
+                <input type="text" id="input-admin-role" class="styled-input" style="margin-bottom: 20px;">
+
+                <div style="background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
+                    <p style="font-size: 11px; font-weight: 800; color: #64748b; margin-bottom: 8px;">CLINIC MANAGEMENT</p>
+                    <button onclick="openServiceModalFromProfile()" style="width: 100%; padding: 12px; background: #0ea5e9; color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">
+                        <i class="fas fa-concierge-bell"></i> Manage Services
+                    </button>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="saveAdminProfile()" class="btn-primary" style="flex: 2; justify-content: center;">Save Changes</button>
+                    <button onclick="closeAdminModal()" style="flex: 1; padding: 12px; background: #f1f5f9; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="serviceModal">
+            <div class="modal-content" style="max-width: 450px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3><i class="fas fa-concierge-bell"></i> Clinic Services</h3>
+                    <i class="fas fa-times" onclick="toggleServiceModal()" style="cursor: pointer; color: #64748b;"></i>
+                </div>
+                <label class="modal-label">Service Name</label>
+                <input type="text" id="newServiceName" placeholder="e.g., Dental Cleaning" class="styled-input" style="margin-bottom: 15px;">
+                <label class="modal-label">Description</label>
+                <textarea id="newServiceDesc" placeholder="Describe this service..." class="styled-input" style="height: 80px; resize: none; margin-bottom: 15px;"></textarea>
+                <button class="btn-primary" onclick="addNewService()" style="width: 100%; justify-content: center; background: #22c55e; border:none;">+ Add Service</button>
+                <div id="serviceListContainer" style="max-height: 200px; overflow-y: auto; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"></div>
+                <button onclick="toggleServiceModal()" style="width: 100%; margin-top: 15px; padding: 12px; background: #f1f5f9; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">Close</button>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h3 style="font-weight:800; color:#1e293b;"><i class="fas fa-shield-alt" style="color:#0ea5e9;"></i> System Privacy & Security</h3>
+                <button onclick="toggleSettingsModal()" style="border:none; background:none; font-size:24px; cursor:pointer;">&times;</button>
+            </div>
+
+            <section style="margin-bottom: 20px;">
+                <h4 style="font-size: 14px; margin-bottom: 10px;">System Audit Logs</h4>
+                <div style="background:#f8fafc; border: 1px solid #e2e8f0; border-radius:12px; max-height: 200px; overflow-y: auto;">
+                    <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                        <thead style="background:#f1f5f9; position: sticky; top:0;">
+                            <tr><th style="padding:10px; text-align:left;">Time</th><th style="padding:10px; text-align:left;">Action</th><th style="padding:10px; text-align:left;">Details</th></tr>
+                        </thead>
+                        <tbody id="auditLogBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div style="background:#eff6ff; padding:15px; border-radius:15px; margin-bottom:15px;">
+                <h4 style="font-size:11px; color:#1d4ed8; margin-bottom:10px;">DATA RETENTION POLICY</h4>
+                <div style="display:flex; gap:10px;">
+                    <select id="retentionPeriod" style="flex:1; padding:10px; border-radius:8px; border:1px solid #bfdbfe;">
+                        <option value="365">1 Year (Default)</option>
+                        <option value="180">6 Months</option>
+                        <option value="90">90 Days</option>
+                        <option value="0">Test Cleanup (All)</option>
+                    </select>
+                    <button onclick="applyRetentionCleanup()" style="background:#2563eb; color:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:700;">Apply</button>
+                </div>
+            </div>
+
+            <div style="background:#fff1f2; padding:15px; border-radius:15px;">
+                <h4 style="font-size:11px; color:#e11d48; margin-bottom:10px;">SECURITY BREACH LOGS</h4>
+                <div id="breachLogs" style="background:white; height:80px; overflow-y:auto; padding:10px; font-size:11px; border-radius:8px; border:1px solid #fecdd3; font-family:monospace;"></div>
+                <button onclick="clearBreaches()" style="margin-top:10px; color:#e11d48; border:none; background:none; font-size:11px; font-weight:800; cursor:pointer;">CLEAR LOGS</button>
+            </div>
+        </div>
+    </div>
+      
+        <main class="content-wrapper">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <div>
+                    <h1 style="font-weight: 800; color: var(--text-main); font-size: 28px;">Walk-in Patients</h1>
+                    <p style="color: var(--text-muted); font-size: 14px;">Manage and admit patients currently in the clinic.</p>
+                </div>
+                <button class="btn-primary" onclick="toggleWalkInModal()"><i class="fas fa-plus"></i> New Registration</button>
+            </div>
+            
+            <div class="queue-grid" id="queueGrid">
+                </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="walkinModal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="font-size: 22px; font-weight: 800;">Patient Registration</h2>
+                <i class="fas fa-times" onclick="toggleWalkInModal()" style="cursor: pointer; color: var(--text-muted);"></i>
+            </div>
+            <form id="regForm" onsubmit="event.preventDefault(); submitWalkIn();" style="margin-top: 25px; text-align: left;">
+                <label class="modal-label">Pet Name</label>
+                <input type="text" id="regPetName" placeholder="e.g. Bruno" required style="margin-bottom: 15px;">
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div>
+                        <label class="modal-label">Species</label>
+                        <select id="regSpecies">
+                            <option>Dog</option><option>Cat</option><option>Bird</option><option>Exotic</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="modal-label">Service Needed</label>
+                        <select id="regService"></select>
+                    </div>
+                </div>
+
+                <label class="modal-label">Owner's Full Name</label>
+                <input type="text" id="regOwnerName" placeholder="Enter owner's name" required style="margin-bottom: 20px;">
+                
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" style="background: #f1f5f9; flex: 1; padding: 12px; border:none; border-radius: 12px; font-weight: 700; cursor:pointer;" onclick="toggleWalkInModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" style="flex: 2; justify-content: center;">Register Patient</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+<script>
+   document.addEventListener('DOMContentLoaded', () => {
+            loadAdminProfile();
+            renderQueue();
+            updateServiceDropdown();
+        });
+
+
+        /* --- ADMIN PROFILE & SERVICES LOGIC --- */
+        function openAdminModal() {
+            document.getElementById('input-admin-name').value = localStorage.getItem('vetify_admin_name') || "Admin User";
+            document.getElementById('input-admin-role').value = localStorage.getItem('vetify_admin_role') || "Clinic Manager";
+            document.getElementById('adminEditModal').classList.add('active');
+        }
+
+        function closeAdminModal() { document.getElementById('adminEditModal').classList.remove('active'); }
+
+        function saveAdminProfile() {
+            const name = document.getElementById('input-admin-name').value;
+            const role = document.getElementById('input-admin-role').value;
+            if(!name) return alert("Name required");
+            localStorage.setItem('vetify_admin_name', name);
+            localStorage.setItem('vetify_admin_role', role);
+            addAuditLog("PROFILE_UPDATE", `Updated admin to ${name}`);
+            loadAdminProfile();
+            closeAdminModal();
+        }
+
+        function loadAdminProfile() {
+            const name = localStorage.getItem('vetify_admin_name') || "Admin User";
+            const role = localStorage.getItem('vetify_admin_role') || "Clinic Manager";
+            document.getElementById('welcome-name').innerText = name;
+            document.getElementById('topbar-name').innerText = name;
+            document.getElementById('topbar-role').innerText = role;
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+            document.getElementById('topbar-initials').innerText = initials || "AD";
+        }
+
+        function openServiceModalFromProfile() { 
+            closeAdminModal(); 
+            setTimeout(() => toggleServiceModal(), 300); 
+        }
+
+        function toggleServiceModal() {
+            const modal = document.getElementById('serviceModal');
+            modal.classList.toggle('active');
+            if (modal.classList.contains('active')) renderServiceList();
+        }
+
+        function addNewService() {
+            const name = document.getElementById('newServiceName').value.trim();
+            const desc = document.getElementById('newServiceDesc').value.trim();
+            if (!name) return alert("Enter service name.");
+            let services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+            services.push({ name, description: desc || "Professional care." });
+            localStorage.setItem('vetify_services_v2', JSON.stringify(services));
+            addAuditLog("SERVICE_ADDED", `New service: ${name}`);
+            document.getElementById('newServiceName').value = '';
+            document.getElementById('newServiceDesc').value = '';
+            renderServiceList();
+        }
+
+        function renderServiceList() {
+            const services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+            const container = document.getElementById('serviceListContainer');
+            container.innerHTML = services.map(s => `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; padding: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #eee;">
+                    <div><strong>${s.name}</strong></div>
+                    <i class="fas fa-trash" style="color:#ef4444; cursor:pointer;" onclick="deleteService('${s.name}')"></i>
+                </div>
+            `).join('') || '<p style="text-align:center; font-size:12px; color:#94a3b8; padding: 20px;">No services added.</p>';
+        }
+
+        function deleteService(name) {
+            let services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+            localStorage.setItem('vetify_services_v2', JSON.stringify(services.filter(s => s.name !== name)));
+            addAuditLog("SERVICE_DELETED", `Removed service: ${name}`);
+            renderServiceList();
+        }
+
+        window.onload = () => { 
+            loadAdminProfile(); 
+            renderDoctors(); 
+        };
+/* --- LOGS LOGIC --- */
+function toggleSettingsModal() {
+    const modal = document.getElementById('settingsModal');
+    modal.classList.toggle('active');
+    if (modal.classList.contains('active')) {
+        loadAuditLogs();
+        displayBreaches();
+    }
+}
+
+function addAuditLog(action, details) {
+    let logs = JSON.parse(localStorage.getItem('vetify_audit_logs') || '[]');
+    logs.unshift({ timestamp: new Date().toLocaleString(), action: action, details: details });
+    localStorage.setItem('vetify_audit_logs', JSON.stringify(logs.slice(0, 50)));
+}
+
+function loadAuditLogs() {
+    const logBody = document.getElementById('auditLogBody');
+    const logs = JSON.parse(localStorage.getItem('vetify_audit_logs') || '[]');
+    logBody.innerHTML = logs.length ? logs.map(l => `
+        <tr>
+            <td style="padding:10px; border-bottom:1px solid #eee;">${l.timestamp}</td>
+            <td style="padding:10px; border-bottom:1px solid #eee;"><b>${l.action}</b></td>
+            <td style="padding:10px; border-bottom:1px solid #eee;">${l.details}</td>
+        </tr>`).join('') : '<tr><td colspan="3" style="text-align:center; padding:20px;">No logs found</td></tr>';
+}
+
+function applyRetentionCleanup() {
+    const days = parseInt(document.getElementById('retentionPeriod').value);
+    const now = new Date();
+    let appts = JSON.parse(localStorage.getItem('vetify_appointments') || '[]');
+    
+    const filtered = appts.filter(a => {
+        const d = new Date(a.date);
+        return isNaN(d) ? true : (now - d) / (1000 * 60 * 60 * 24) <= days;
+    });
+
+    const deleted = appts.length - filtered.length;
+    if (confirm(`Delete ${deleted} old records?`)) {
+        localStorage.setItem('vetify_appointments', JSON.stringify(filtered));
+        addAuditLog("DATA_CLEANUP", `Removed ${deleted} records (Policy: ${days} days)`);
+        alert("Cleanup complete.");
+        loadAllData();
+        loadAuditLogs();
+    }
+}
+
+/* --- BREACH LOGS --- */
+function displayBreaches() {
+    const box = document.getElementById('breachLogs');
+    const logs = JSON.parse(localStorage.getItem('vetify_breach_logs') || '[]');
+    box.innerHTML = logs.length ? logs.join('<br>') : 'No unauthorized access detected.';
+}
+
+function clearBreaches() {
+    localStorage.removeItem('vetify_breach_logs');
+    addAuditLog("SECURITY", "Breach logs cleared by Admin.");
+    displayBreaches();
+}
+        // --- WALK-IN LOGIC ---
+        function toggleWalkInModal() {
+            const modal = document.getElementById('walkinModal');
+            modal.classList.toggle('active');
+            if(modal.classList.contains('active')) updateServiceDropdown();
+        }
+
+        function updateServiceDropdown() {
+            const select = document.getElementById('regService');
+            const customServices = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+            const defaults = ['Check-up', 'Vaccination', 'Emergency', 'Grooming'];
+            const all = [...new Set([...defaults, ...customServices.map(s => s.name)])];
+            select.innerHTML = all.map(s => `<option value="${s}">${s}</option>`).join('');
+        }
+
+        function submitWalkIn() {
+            const walkins = JSON.parse(localStorage.getItem('walkinQueue')) || [];
+            const newPatient = {
+                ticket: (walkins.length + 1).toString().padStart(3, '0'),
+                petName: document.getElementById('regPetName').value,
+                species: document.getElementById('regSpecies').value,
+                owner: document.getElementById('regOwnerName').value,
+                service: document.getElementById('regService').value,
+                status: "WAITING",
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            walkins.push(newPatient);
+            localStorage.setItem('walkinQueue', JSON.stringify(walkins));
+            
+            document.getElementById('regForm').reset();
+            toggleWalkInModal();
+            renderQueue();
+        }
+
+        function renderQueue() {
+            const grid = document.getElementById('queueGrid');
+            const walkins = JSON.parse(localStorage.getItem('walkinQueue')) || [];
+            
+            if(walkins.length === 0) {
+                grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px; background:white; border-radius:20px; border:2px dashed #cbd5e1; color:#94a3b8;">No patients in queue.</div>`;
+                return;
+            }
+
+            grid.innerHTML = [...walkins].reverse().map((p, i) => {
+                const actualIndex = walkins.length - 1 - i;
+                return `
+                    <div class="queue-card">
+                        <span class="ticket-no">#${p.ticket}</span>
+                        <div style="margin-top:5px;">
+                            <strong style="font-size:18px; color:var(--text-main);">${p.petName}</strong>
+                            <p style="font-size:12px; color:var(--text-muted); font-weight:600;">${p.species.toUpperCase()}</p>
+                        </div>
+                        <div style="margin-top:15px; font-size:14px;">
+                            <p><strong>Owner:</strong> ${p.owner}</p>
+                            <p><strong>Service:</strong> ${p.service}</p>
+                        </div>
+                        <div style="margin-top:20px; padding-top:15px; border-top:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-size:11px; font-weight:800; color:#f59e0b;"><i class="fas fa-clock"></i> ${p.time}</span>
+                            <button onclick="admitPatient(${actualIndex})" style="background:#0f172a; color:white; border:none; padding:8px 15px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">ADMIT</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function admitPatient(index) {
+            let walkins = JSON.parse(localStorage.getItem('walkinQueue')) || [];
+            if(confirm(`Admit ${walkins[index].petName} now?`)) {
+                walkins.splice(index, 1);
+                localStorage.setItem('walkinQueue', JSON.stringify(walkins));
+                renderQueue();
+            }
+        }
+
+        function handleLogout() { if(confirm("Are you sure you want to logout?")) window.location.href = "login.html"; }
+        
+        // Function to redirect to service management (placeholder)
+        function openServiceModalFromProfile() {
+            alert("Redirecting to Service Management...");
+            // O pwede mong i-open ang service modal dito kung gusto mo.
+        }
+</script>
+</body>
+</html>

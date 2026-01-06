@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vetify | Interactive Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        :root {
+             --primary: #0ea5e9;
+            --brand-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --sidebar-hover: rgba(255, 255, 255, 0.15);
+            --bg-body: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --danger: #ef4444;
+            --sidebar-width: 260px;
+            --topbar-height: 70px;
+            --success: #22c55e;
+            --nav-hover-bg: rgba(255, 255, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Plus Jakarta Sans", sans-serif; background-color: var(--bg-body); color: var(--text-main); display: flex; }
+
+       
+        .logo-box { display: block; padding: 50 50px 50px; text-align: center; }
+        .logo-box img { max-width: 200px; height: auto; filter: brightness(0) invert(1); }
+        
+ /* --- FIXED & STEADY SIDEBAR --- */
+.sidebar { 
+    width: var(--sidebar-width); 
+    background: var(--brand-gradient); 
+    height: 100vh; 
+    position: fixed; 
+    left: 0; 
+    top: 0; 
+    padding: 30px 20px; 
+    z-index: 1000; 
+}
+
+/* Isang beses lang dapat ang definition nito */
+.nav-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    margin: 25px 0 10px 10px; /* Inayos ang margin para pantay sa icons */
+    letter-spacing: 1px;
+}
+
+.sidebar-nav a { 
+    display: flex; 
+    align-items: center; 
+    gap: 14px; 
+    padding: 12px 16px; 
+    color: rgba(255, 255, 255, 0.9); 
+    text-decoration: none; 
+    border-radius: 12px; 
+    font-weight: 600; 
+    font-size: 14px; 
+    margin-bottom: 5px; 
+    
+    /* FIX: Transition background/color lang, wag 'all' */
+    transition: background 0.2s ease, color 0.2s ease;
+    
+    /* FIX: Space reservation */
+    border: 1px solid transparent; 
+    box-sizing: border-box; 
+}
+
+.sidebar-nav a i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+    flex-shrink: 0; /* Para hindi mapitpit ang icon */
+}
+
+/* --- NO-DANCE HOVER & ACTIVE STATE --- */
+.sidebar-nav a:hover, 
+.sidebar-nav a.active {
+    background: var(--nav-hover-bg);
+    color: white;
+    
+    /* FIX: Pampakapal na hindi "nanunulak" ng text */
+    text-shadow: 0.5px 0 0 white; 
+    
+    /* Border na sakto sa ni-reserve na transparent space */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Logout Special Color */
+.sidebar-nav a[onclick*="handleLogout"]:hover {
+    background: rgba(255, 71, 71, 0.2);
+    color: #ffc9c9;
+    border-color: rgba(255, 71, 71, 0.3);
+    text-shadow: 0.5px 0 0 #ffc9c9;
+}
+        .nav-label { font-size: 11px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); font-weight: 800; margin: 20px 0 10px 10px; }
+        /* --- MAIN --- */
+        .main-container { margin-left: var(--sidebar-width); width: 100%; min-height: 100vh; }
+        
+        /* FIXED TOPBAR */
+        .topbar { 
+            height: 75px; 
+            background: var(--white); 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 0 40px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .content-wrapper { padding: 40px; }
+.nav-label { font-size: 11px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); font-weight: 800; margin: 20px 0 10px 10px; }
+        .logo-box { display: block; padding: 50 50px 50px; text-align: center; }
+        .logo-box img { max-width: 200px; height: auto; filter: brightness(0) invert(1); }
+
+        .main-container { margin-left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); min-height: 100vh; }
+        .topbar { height: var(--topbar-height); background: var(--white); display: flex; align-items: center; justify-content: space-between; padding: 0 40px; position: sticky; top: 0; z-index: 999; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .content-wrapper { padding: 40px; animation: fadeInUp 0.5s ease forwards; }
+
+        .card { background: var(--white); border-radius: 20px; border: 1px solid #e2e8f0; overflow: hidden; }
+        
+        .controls-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; gap: 20px; }
+        .search-container { position: relative; flex: 1; max-width: 400px; }
+        .search-container i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .search-input { width: 100%; padding: 12px 12px 12px 40px; border-radius: 12px; border: 1px solid #e2e8f0; font-family: inherit; outline: none; transition: 0.3s; }
+        .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+
+        /* Added Missing Styles for Modal Inputs */
+        .styled-input {
+            width: 100%; padding: 12px; border: 1.5px solid #e2e8f0; border-radius: 12px; 
+            font-family: inherit; font-size: 14px; outline: none; transition: 0.3s;
+        }
+        .styled-input:focus { border-color: var(--primary); }
+
+        .btn-primary {
+            display: flex; align-items: center; gap: 8px; background: var(--primary); 
+            color: white; border: none; padding: 12px 20px; border-radius: 12px; 
+            font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+        .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        .tab-nav { display: flex; gap: 10px; background: white; padding: 8px; border-radius: 15px; border: 1px solid #e2e8f0; }
+        .tab-btn { padding: 10px 20px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .tab-btn.active { background: var(--primary); color: white; }
+
+        .appt-table { width: 100%; border-collapse: collapse; }
+        .appt-table th { background: #f8fafc; padding: 16px 24px; text-align: left; font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; border-bottom: 1px solid #f1f5f9; }
+        
+        .sort-btn-group { display: inline-flex; flex-direction: column; vertical-align: middle; margin-left: 8px; }
+        .sort-btn { border: none; background: none; color: #cbd5e1; cursor: pointer; font-size: 8px; padding: 1px; transition: 0.2s; }
+        .sort-btn:hover, .sort-btn.active { color: var(--primary); }
+
+        .appt-table td { padding: 20px 24px; font-size: 14px; border-bottom: 1px solid #f1f5f9; }
+
+        .badge { padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+        .badge-pending { background: #fff7ed; color: #c2410c; }
+        .badge-confirmed { background: #f0fdf4; color: #15803d; }
+        .badge-cancelled { background: #fee2e2; color: #ef4444; }
+
+        .btn-action { border:none; padding:10px; border-radius:8px; cursor:pointer; transition: 0.2s; font-size: 14px; }
+        .btn-approve { background: #f0fdf4; color: #15803d; margin-right: 5px; }
+        .btn-cancel { background: #fff1f2; color: #e11d48; margin-right: 5px; }
+        .btn-delete { background: #f1f5f9; color: #64748b; }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); display: none; align-items: center; justify-content: center; z-index: 2000; backdrop-filter: blur(4px); }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: white; padding: 30px; border-radius: 24px; width: 480px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .modal-label { display: block; font-size: 11px; font-weight: 800; color: #94a3b8; margin-bottom: 8px; text-transform: uppercase; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+   <aside class="sidebar">
+        <a href="#" class="logo-box"><img src="https://api.builder.io/api/v1/image/assets/TEMP/601e7ce376ebc12baea701438bda54aa021f45c3" alt="Logo"></a>
+       <nav class="sidebar-nav">
+    <p class="nav-label">Main Menu</p>
+    <a href="admin.dasboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
+    <a href="admin.appointment.html"  class="active"><i class="fas fa-calendar-alt"></i> Appointments</a>
+    <a href="admin.patient.html"><i class="fas fa-folder-open"></i> Patient Records</a>
+    
+    <p class="nav-label">Management</p>
+    <a href="admin.doctor.html"><i class="fas fa-user-md"></i> Doctors</a>
+    <a href="admin.consultant.html"><i class="fas fa-comment-medical"></i> Consultations</a>
+    <a href="admin.walk-in.html"><i class="fas fa-walking"></i> Walk-ins</a>
+    <a href="admin.DataDeletion.html"><i class="fas fa-user-shield"></i> Privacy Requests</a>
+    
+    <p class="nav-label" style="margin-top: 25px;">Account</p>
+    <a href="javascript:void(0)" onclick="toggleSettingsModal()"><i class="fas fa-cog"></i> Settings & Logs</a>
+    <a href="javascript:void(0)" onclick="handleLogout()" style="color: #ffc9c9;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</nav>
+    </aside>
+
+    <div class="main-container">
+        <header class="topbar">
+            <div style="font-weight: 700; font-size: 18px;">
+                Welcome, <span id="welcome-name" style="color:var(--primary)">Administrator</span>
+            </div>
+            
+            <div style="display:flex; align-items:center; gap:12px; cursor: pointer;" onclick="openAdminModal()">
+                <div style="text-align:right">
+                    <p id="topbar-name" style="font-size:14px; font-weight:800; margin-bottom: 2px;">Admin User</p>
+                    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 5px;">
+                        <span style="width: 8px; height: 8px; background: var(--success); border-radius: 50%;"></span>
+                        <small id="topbar-role" style="color: var(--text-muted); font-weight: 600; font-size: 11px;">Clinic Manager</small>
+                    </div>
+                </div>
+                <div id="topbar-initials" style="width:45px; height:45px; background:var(--brand-gradient); border-radius:12px; color:white; display:flex; align-items:center; justify-content:center; font-weight:800; font-size: 16px; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);">
+                    AD
+                </div>
+            </div>
+        </header>
+
+        <div class="modal-overlay" id="adminEditModal">
+            <div class="modal-content" style="max-width: 450px;">
+                <h3 style="margin-bottom: 20px;"><i class="fas fa-user-cog"></i> Edit Admin Profile</h3>
+                <label class="modal-label">Full Name</label>
+                <input type="text" id="input-admin-name" class="styled-input" style="margin-bottom: 15px;">
+                <label class="modal-label">Role / Position</label>
+                <input type="text" id="input-admin-role" class="styled-input" style="margin-bottom: 20px;">
+
+                <div style="background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
+                    <p style="font-size: 11px; font-weight: 800; color: #64748b; margin-bottom: 8px;">CLINIC MANAGEMENT</p>
+                    <button onclick="openServiceModalFromProfile()" style="width: 100%; padding: 12px; background: #0ea5e9; color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">
+                        <i class="fas fa-concierge-bell"></i> Manage Services
+                    </button>
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button onclick="saveAdminProfile()" class="btn-primary" style="flex: 2; justify-content: center;">Save Changes</button>
+                    <button onclick="closeAdminModal()" style="flex: 1; padding: 12px; background: #f1f5f9; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="serviceModal">
+            <div class="modal-content" style="max-width: 450px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3><i class="fas fa-concierge-bell"></i> Clinic Services</h3>
+                    <i class="fas fa-times" onclick="toggleServiceModal()" style="cursor: pointer; color: #64748b;"></i>
+                </div>
+                <label class="modal-label">Service Name</label>
+                <input type="text" id="newServiceName" placeholder="e.g., Dental Cleaning" class="styled-input" style="margin-bottom: 15px;">
+                <label class="modal-label">Description</label>
+                <textarea id="newServiceDesc" placeholder="Describe this service..." class="styled-input" style="height: 80px; resize: none; margin-bottom: 15px;"></textarea>
+                <button class="btn-primary" onclick="addNewService()" style="width: 100%; justify-content: center; background: #22c55e; border:none;">+ Add Service</button>
+                <div id="serviceListContainer" style="max-height: 200px; overflow-y: auto; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"></div>
+                <button onclick="toggleServiceModal()" style="width: 100%; margin-top: 15px; padding: 12px; background: #f1f5f9; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">Close</button>
+            </div>
+        </div>
+          
+            <main class="content-wrapper">
+            <div style="margin-bottom: 30px;">
+                <h1>Appointments</h1>
+                <p style="color: var(--text-muted);">Confirm, Cancel, or Manage clinic bookings.</p>
+            </div>
+
+            <div class="controls-row">
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="setFilter('all', this)">All</button>
+                    <button class="tab-btn" onclick="setFilter('Pending', this)">Pending</button>
+                    <button class="tab-btn" onclick="setFilter('Confirmed', this)">Confirmed</button>
+                    <button class="tab-btn" onclick="setFilter('Cancelled', this)">Cancelled</button>
+                </div>
+
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="apptSearch" class="search-input" placeholder="Search by pet, owner, or service..." onkeyup="renderTable()">
+                </div>
+            </div>
+            
+            <div class="card">
+                <table class="appt-table">
+                    <thead>
+                        <tr>
+                            <th>Patient & Owner 
+                                <span class="sort-btn-group">
+                                    <button class="sort-btn" onclick="sortData('pet', 'asc')"><i class="fas fa-chevron-up"></i></button>
+                                    <button class="sort-btn" onclick="sortData('pet', 'desc')"><i class="fas fa-chevron-down"></i></button>
+                                </span>
+                            </th>
+                            <th>Service Type
+                                <span class="sort-btn-group">
+                                    <button class="sort-btn" onclick="sortData('service', 'asc')"><i class="fas fa-chevron-up"></i></button>
+                                    <button class="sort-btn" onclick="sortData('service', 'desc')"><i class="fas fa-chevron-down"></i></button>
+                                </span>
+                            </th>
+                            <th>Schedule
+                                <span class="sort-btn-group">
+                                    <button class="sort-btn" onclick="sortData('date', 'asc')"><i class="fas fa-chevron-up"></i></button>
+                                    <button class="sort-btn" onclick="sortData('date', 'desc')"><i class="fas fa-chevron-down"></i></button>
+                                </span>
+                            </th>
+                            <th>Doctor</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminApptTableBody"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+     <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h3 style="font-weight:800; color:#1e293b;"><i class="fas fa-shield-alt" style="color:#0ea5e9;"></i> System Privacy & Security</h3>
+                <button onclick="toggleSettingsModal()" style="border:none; background:none; font-size:24px; cursor:pointer;">&times;</button>
+            </div>
+
+            <section style="margin-bottom: 20px;">
+                <h4 style="font-size: 14px; margin-bottom: 10px;">System Audit Logs</h4>
+                <div style="background:#f8fafc; border: 1px solid #e2e8f0; border-radius:12px; max-height: 200px; overflow-y: auto;">
+                    <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                        <thead style="background:#f1f5f9; position: sticky; top:0;">
+                            <tr><th style="padding:10px; text-align:left;">Time</th><th style="padding:10px; text-align:left;">Action</th><th style="padding:10px; text-align:left;">Details</th></tr>
+                        </thead>
+                        <tbody id="auditLogBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h3 style="font-weight:800; color:#1e293b;"><i class="fas fa-shield-alt" style="color:#0ea5e9;"></i> System Privacy & Security</h3>
+                <button onclick="toggleSettingsModal()" style="border:none; background:none; font-size:24px; cursor:pointer;">&times;</button>
+            </div>
+
+            <section style="margin-bottom: 20px;">
+                <h4 style="font-size: 14px; margin-bottom: 10px;">System Audit Logs</h4>
+                <div style="background:#f8fafc; border: 1px solid #e2e8f0; border-radius:12px; max-height: 200px; overflow-y: auto;">
+                    <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
+                        <thead style="background:#f1f5f9; position: sticky; top:0;">
+                            <tr><th style="padding:10px; text-align:left;">Time</th><th style="padding:10px; text-align:left;">Action</th><th style="padding:10px; text-align:left;">Details</th></tr>
+                        </thead>
+                        <tbody id="auditLogBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div style="background:#eff6ff; padding:15px; border-radius:15px; margin-bottom:15px;">
+                <h4 style="font-size:11px; color:#1d4ed8; margin-bottom:10px;">DATA RETENTION POLICY</h4>
+                <div style="display:flex; gap:10px;">
+                    <select id="retentionPeriod" style="flex:1; padding:10px; border-radius:8px; border:1px solid #bfdbfe;">
+                        <option value="365">1 Year (Default)</option>
+                        <option value="180">6 Months</option>
+                        <option value="90">90 Days</option>
+                        <option value="0">Test Cleanup (All)</option>
+                    </select>
+                    <button onclick="applyRetentionCleanup()" style="background:#2563eb; color:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:700;">Apply</button>
+                </div>
+            </div>
+
+            <div style="background:#fff1f2; padding:15px; border-radius:15px;">
+                <h4 style="font-size:11px; color:#e11d48; margin-bottom:10px;">SECURITY BREACH LOGS</h4>
+                <div id="breachLogs" style="background:white; height:80px; overflow-y:auto; padding:10px; font-size:11px; border-radius:8px; border:1px solid #fecdd3; font-family:monospace;"></div>
+                <button onclick="clearBreaches()" style="margin-top:10px; color:#e11d48; border:none; background:none; font-size:11px; font-weight:800; cursor:pointer;">CLEAR LOGS</button>
+            </div>
+        </div>
+    </div>
+
+
+
+<script>
+   let currentFilter = 'all';
+    let sortColumn = '';
+    let sortDirection = 'asc';
+
+    function getLocalAppointments() {
+        return JSON.parse(localStorage.getItem('vetify_appointments') || '[]');
+    }
+
+    function setFilter(status, btn) {
+        currentFilter = status;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTable();
+    }
+
+    function sortData(column, direction) {
+        sortColumn = column;
+        sortDirection = direction;
+        renderTable();
+    }
+
+    function getStatusClass(status) {
+        if(status === 'Pending') return 'badge-pending';
+        if(status === 'Confirmed') return 'badge-confirmed';
+        return 'badge-cancelled';
+    }
+
+    function renderTable() {
+        const tableBody = document.getElementById('adminApptTableBody');
+        const appointments = getLocalAppointments();
+        const searchQuery = document.getElementById('apptSearch').value.toLowerCase();
+        
+        tableBody.innerHTML = '';
+
+        let filtered = currentFilter === 'all' 
+            ? appointments 
+            : appointments.filter(a => a.status === currentFilter);
+
+        if (searchQuery) {
+            filtered = filtered.filter(a => 
+                (a.petName && a.petName.toLowerCase().includes(searchQuery)) ||
+                (a.ownerName && a.ownerName.toLowerCase().includes(searchQuery)) ||
+                (a.service && a.service.toLowerCase().includes(searchQuery))
+            );
+        }
+
+        if (sortColumn) {
+            filtered.sort((a, b) => {
+                let valA = a[sortColumn] ? a[sortColumn].toString().toLowerCase() : '';
+                let valB = b[sortColumn] ? b[sortColumn].toString().toLowerCase() : '';
+                if (sortDirection === 'asc') return valA > valB ? 1 : -1;
+                return valA < valB ? 1 : -1;
+            });
+        }
+
+        if (filtered.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:50px; color:#94a3b8;">No matching appointments found.</td></tr>`;
+            return;
+        }
+
+        filtered.forEach(appt => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>
+                    <strong>${appt.petName || 'Unnamed Pet'}</strong>
+                    <div style="font-size: 12px; color: var(--text-muted);">${appt.ownerName || 'Guest'}</div>
+                </td>
+                <td>${appt.service || 'General'}</td>
+                <td>
+                    <strong>${appt.date}</strong>
+                    <div style="font-size: 12px; color: var(--text-muted);">${appt.time}</div>
+                </td>
+                <td>${appt.doctor || 'Unassigned'}</td>
+                <td><span class="badge ${getStatusClass(appt.status)}">${appt.status}</span></td>
+                <td>
+                    ${appt.status === 'Pending' ? `
+                        <button onclick="updateStatus('${appt.id}', 'Cancelled')" class="btn-action btn-cancel" title="Cancel"><i class="fas fa-times"></i></button>
+                        <button onclick="updateStatus('${appt.id}', 'Confirmed')" class="btn-action btn-approve" title="Approve"><i class="fas fa-check"></i></button>
+                    ` : ''}
+                    <button onclick="deleteAppt('${appt.id}')" class="btn-action btn-delete" title="Delete"><i class="fas fa-trash"></i></button>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    function toggleSettingsModal() {
+        const modal = document.getElementById('settingsModal');
+        modal.classList.toggle('active');
+        if (modal.classList.contains('active')) {
+            loadAuditLogs();
+            displayBreaches();
+        }
+    }
+
+    function addAuditLog(action, details) {
+        let logs = JSON.parse(localStorage.getItem('vetify_audit_logs') || '[]');
+        logs.unshift({ timestamp: new Date().toLocaleString(), action: action, details: details });
+        localStorage.setItem('vetify_audit_logs', JSON.stringify(logs.slice(0, 50)));
+    }
+
+    function loadAuditLogs() {
+        const logBody = document.getElementById('auditLogBody');
+        const logs = JSON.parse(localStorage.getItem('vetify_audit_logs') || '[]');
+        logBody.innerHTML = logs.length ? logs.map(l => `<tr><td style="padding:10px; border-bottom:1px solid #eee;">${l.timestamp}</td><td style="padding:10px; border-bottom:1px solid #eee;"><b>${l.action}</b></td><td style="padding:10px; border-bottom:1px solid #eee;">${l.details}</td></tr>`).join('') : '<tr><td colspan="3" style="text-align:center; padding:20px;">No logs found</td></tr>';
+    }
+
+    function applyRetentionCleanup() {
+        const days = parseInt(document.getElementById('retentionPeriod').value);
+        if (confirm(`Delete records older than ${days} days?`)) {
+            addAuditLog("DATA_CLEANUP", `Triggered cleanup for ${days} days`);
+            alert("Cleanup complete.");
+        }
+    }
+
+    function displayBreaches() {
+        const box = document.getElementById('breachLogs');
+        const logs = JSON.parse(localStorage.getItem('vetify_breach_logs') || '[]');
+        box.innerHTML = logs.length ? logs.join('<br>') : 'No unauthorized access detected.';
+    }
+
+    function clearBreaches() {
+        localStorage.removeItem('vetify_breach_logs');
+        displayBreaches();
+    }
+
+    function updateStatus(id, newStatus) {
+        let appointments = getLocalAppointments();
+        const idx = appointments.findIndex(a => String(a.id) === String(id));
+        if (idx !== -1) {
+            appointments[idx].status = newStatus;
+            localStorage.setItem('vetify_appointments', JSON.stringify(appointments));
+            addAuditLog("STATUS_CHANGE", `Appt ${id} set to ${newStatus}`);
+            renderTable();
+        }
+    }
+
+    function deleteAppt(id) {
+        if(confirm("Delete this record?")) {
+            let appts = getLocalAppointments();
+            appts = appts.filter(a => String(a.id) !== String(id));
+            localStorage.setItem('vetify_appointments', JSON.stringify(appts));
+            addAuditLog("DELETE", `Record ${id} removed`);
+            renderTable();
+        }
+    }
+
+    /* --- ADMIN PROFILE & SERVICES LOGIC --- */
+    function openAdminModal() {
+        document.getElementById('input-admin-name').value = localStorage.getItem('vetify_admin_name') || "Admin User";
+        document.getElementById('input-admin-role').value = localStorage.getItem('vetify_admin_role') || "Clinic Manager";
+        document.getElementById('adminEditModal').classList.add('active');
+    }
+
+    function closeAdminModal() { document.getElementById('adminEditModal').classList.remove('active'); }
+
+    function saveAdminProfile() {
+        const name = document.getElementById('input-admin-name').value;
+        const role = document.getElementById('input-admin-role').value;
+        if(!name) return alert("Name required");
+        localStorage.setItem('vetify_admin_name', name);
+        localStorage.setItem('vetify_admin_role', role);
+        addAuditLog("PROFILE_UPDATE", `Updated admin to ${name}`);
+        loadAdminProfile();
+        closeAdminModal();
+    }
+
+    function loadAdminProfile() {
+        const name = localStorage.getItem('vetify_admin_name') || "Admin User";
+        const role = localStorage.getItem('vetify_admin_role') || "Clinic Manager";
+        document.getElementById('welcome-name').innerText = name;
+        document.getElementById('topbar-name').innerText = name;
+        document.getElementById('topbar-role').innerText = role;
+        const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+        document.getElementById('topbar-initials').innerText = initials || "AD";
+    }
+
+    function openServiceModalFromProfile() { 
+        closeAdminModal(); 
+        setTimeout(() => toggleServiceModal(), 300); 
+    }
+
+    function toggleServiceModal() {
+        const modal = document.getElementById('serviceModal');
+        modal.classList.toggle('active');
+        if (modal.classList.contains('active')) renderServiceList();
+    }
+
+    function addNewService() {
+        const name = document.getElementById('newServiceName').value.trim();
+        const desc = document.getElementById('newServiceDesc').value.trim();
+        if (!name) return alert("Enter service name.");
+        let services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+        services.push({ name, description: desc || "Professional care." });
+        localStorage.setItem('vetify_services_v2', JSON.stringify(services));
+        addAuditLog("SERVICE_ADDED", `New service: ${name}`);
+        document.getElementById('newServiceName').value = '';
+        document.getElementById('newServiceDesc').value = '';
+        renderServiceList();
+    }
+
+    function renderServiceList() {
+        const services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+        const container = document.getElementById('serviceListContainer');
+        container.innerHTML = services.map(s => `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; padding: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #eee;">
+                <div><strong>${s.name}</strong></div>
+                <i class="fas fa-trash" style="color:#ef4444; cursor:pointer;" onclick="deleteService('${s.name}')"></i>
+            </div>
+        `).join('') || '<p style="text-align:center; font-size:12px; color:#94a3b8; padding: 20px;">No services added.</p>';
+    }
+
+    function deleteService(name) {
+        let services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+        localStorage.setItem('vetify_services_v2', JSON.stringify(services.filter(s => s.name !== name)));
+        addAuditLog("SERVICE_DELETED", `Removed service: ${name}`);
+        renderServiceList();
+    }
+
+    function handleLogout() { if(confirm("Logout?")) window.location.href = "login.html"; }
+
+    window.onload = () => { 
+        renderTable(); 
+        loadAdminProfile(); 
+    };
+</script>
+</body>
+</html>

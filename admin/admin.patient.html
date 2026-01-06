@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vetify | Interactive Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+ :root {
+             --primary: #0ea5e9;
+            --brand-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --sidebar-hover: rgba(255, 255, 255, 0.15);
+            --bg-body: #f1f5f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --danger: #ef4444;
+            --sidebar-width: 260px;
+            --topbar-height: 70px;
+            --success: #22c55e;
+            --nav-hover-bg: rgba(255, 255, 255, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Plus Jakarta Sans", sans-serif; background-color: var(--bg-body); color: var(--text-main); display: flex; }
+
+       
+        .logo-box { display: block; padding: 50 50px 50px; text-align: center; }
+        .logo-box img { max-width: 200px; height: auto; filter: brightness(0) invert(1); }
+        
+ /* --- FIXED & STEADY SIDEBAR --- */
+.sidebar { 
+    width: var(--sidebar-width); 
+    background: var(--brand-gradient); 
+    height: 100vh; 
+    position: fixed; 
+    left: 0; 
+    top: 0; 
+    padding: 30px 20px; 
+    z-index: 1000; 
+}
+
+/* Isang beses lang dapat ang definition nito */
+.nav-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    margin: 25px 0 10px 10px; /* Inayos ang margin para pantay sa icons */
+    letter-spacing: 1px;
+}
+
+.sidebar-nav a { 
+    display: flex; 
+    align-items: center; 
+    gap: 14px; 
+    padding: 12px 16px; 
+    color: rgba(255, 255, 255, 0.9); 
+    text-decoration: none; 
+    border-radius: 12px; 
+    font-weight: 600; 
+    font-size: 14px; 
+    margin-bottom: 5px; 
+    
+    /* FIX: Transition background/color lang, wag 'all' */
+    transition: background 0.2s ease, color 0.2s ease;
+    
+    /* FIX: Space reservation */
+    border: 1px solid transparent; 
+    box-sizing: border-box; 
+}
+
+.sidebar-nav a i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+    flex-shrink: 0; /* Para hindi mapitpit ang icon */
+}
+
+/* --- NO-DANCE HOVER & ACTIVE STATE --- */
+.sidebar-nav a:hover, 
+.sidebar-nav a.active {
+    background: var(--nav-hover-bg);
+    color: white;
+    
+    /* FIX: Pampakapal na hindi "nanunulak" ng text */
+    text-shadow: 0.5px 0 0 white; 
+    
+    /* Border na sakto sa ni-reserve na transparent space */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Logout Special Color */
+.sidebar-nav a[onclick*="handleLogout"]:hover {
+    background: rgba(255, 71, 71, 0.2);
+    color: #ffc9c9;
+    border-color: rgba(255, 71, 71, 0.3);
+    text-shadow: 0.5px 0 0 #ffc9c9;
+}
+        .nav-label { font-size: 11px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); font-weight: 800; margin: 20px 0 10px 10px; }
+        /* --- MAIN --- */
+        .main-container { margin-left: var(--sidebar-width); width: 100%; min-height: 100vh; }
+        
+        /* FIXED TOPBAR */
+        .topbar { 
+            height: 75px; 
+            background: var(--white); 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            padding: 0 40px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .content-wrapper { padding: 40px; animation: fadeInUp 0.5s ease forwards; }
+
+        /* --- FILTER SYSTEM --- */
+        .filter-container {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid var(--accent-blue);
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+            box-shadow: 0 4px 20px rgba(12, 74, 110, 0.05);
+        }
+
+        .filter-group { display: flex; flex-direction: column; gap: 8px; }
+        .filter-group label { font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+
+        /* --- TABLE --- */
+        .table-card { background: white; border-radius: 20px; border: 1px solid #e2e8f0; overflow: hidden; }
+        .record-table { width: 100%; border-collapse: collapse; }
+        .record-table th { text-align: left; padding: 18px 20px; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; background: #f8fafc; }
+        .record-table td { padding: 18px 20px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+        
+        .status-badge { padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+
+        /* --- MODALS --- */
+        .modal-overlay { 
+            display:none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); 
+            z-index: 2001; align-items: center; justify-content: center; backdrop-filter: blur(8px); 
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-card, .modal-content { background: white; padding: 30px; border-radius: 24px; width: 95%; max-width: 500px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+
+        .btn { padding: 10px 20px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.3s; font-size: 13px; }
+        .btn-primary { background: var(--secondary-blue); color: white; }
+        .btn-download { background: var(--brand-gradient); color: white; }
+        .btn-view { background: #f0f9ff; color: var(--secondary-blue); border: 1px solid var(--accent-blue); padding: 6px 12px; }
+        
+        .detail-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed #e2e8f0; }
+        .detail-label { font-weight: 800; font-size: 12px; color: var(--text-muted); text-transform: uppercase; }
+        
+        .styled-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #e2e8f0; font-family: inherit; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <a href="#" class="logo-box"><img src="https://api.builder.io/api/v1/image/assets/TEMP/601e7ce376ebc12baea701438bda54aa021f45c3" alt="Logo"></a>
+        <nav class="sidebar-nav">
+            <p class="nav-label">Main Menu</p>
+            <a href="admin.dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="admin.appointment.html"><i class="fas fa-calendar-alt"></i> Appointments</a>
+            <a href="admin.patient.html" class="active"><i class="fas fa-folder-open"></i> Patient Records</a>
+            
+            <p class="nav-label">Management</p>
+            <a href="admin.doctor.html"><i class="fas fa-user-md"></i> Doctors</a>
+            <a href="admin.consultant.html"><i class="fas fa-comment-medical"></i> Consultations</a>
+            <a href="admin.walk-in.html"><i class="fas fa-walking"></i> Walk-ins</a>
+            <a href="admin.DataDeletion.html"><i class="fas fa-user-shield"></i> Privacy Requests</a>
+            
+            <p class="nav-label">Account</p>
+            <a href="javascript:void(0)" onclick="toggleSettingsModal()"><i class="fas fa-cog"></i> Settings & Logs</a>
+            <a href="javascript:void(0)" onclick="handleLogout()" style="color: #ffc9c9;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
+    </aside>
+
+    <div class="main-container">
+        <header class="topbar">
+            <div style="font-weight: 700; font-size: 18px;">
+                Welcome, <span id="welcome-name" style="color:var(--secondary-blue)">Administrator</span>
+            </div>
+            
+            <div style="display:flex; align-items:center; gap:12px; cursor: pointer;" onclick="openAdminModal()">
+                <div style="text-align:right">
+                    <p id="topbar-name" style="font-size:14px; font-weight:800; margin-bottom: 2px;">Admin User</p>
+                    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 5px;">
+                        <span style="width: 8px; height: 8px; background: var(--success); border-radius: 50%;"></span>
+                        <small id="topbar-role" style="color: var(--text-muted); font-weight: 600; font-size: 11px;">Clinic Manager</small>
+                    </div>
+                </div>
+                <div id="topbar-initials" style="width:45px; height:45px; background:var(--brand-gradient); border-radius:12px; color:white; display:flex; align-items:center; justify-content:center; font-weight:800; font-size: 16px; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);">AD</div>
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            <div style="margin-bottom: 25px; display: flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                    <h1 style="font-size: 24px; font-weight: 800;">Medical Records</h1>
+                    <p style="color: var(--text-muted); font-size: 14px;">Review completed clinical histories.</p>
+                </div>
+                <button class="btn btn-download" onclick="downloadCSV()">
+                    <i class="fas fa-cloud-download-alt"></i> Export CSV
+                </button>
+            </div>
+
+            <section class="filter-container">
+                <div class="filter-group">
+                    <label>Search Records</label>
+                    <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Pet or Owner..." class="styled-input">
+                </div>
+                <div class="filter-group">
+                    <label>Category</label>
+                    <select id="typeFilter" onchange="filterTable()" class="styled-input">
+                        <option value="">All Types</option>
+                        <option value="Appointment">Appointment</option>
+                        <option value="Walk-in">Walk-in</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Date</label>
+                    <input type="date" id="dateFilter" onchange="filterTable()" class="styled-input">
+                </div>
+                <button class="btn" style="background: #f1f5f9;" onclick="resetFilters()"><i class="fas fa-sync-alt"></i></button>
+            </section>
+
+            <div class="table-card">
+                <table class="record-table">
+                    <thead>
+                        <tr>
+                            <th>Pet & Category</th>
+                            <th>Medical Service</th>
+                            <th>Owner</th>
+                            <th>Visit Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientTableBody"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal-card">
+            <h3 id="det-title" style="font-size: 20px; font-weight: 800; color: var(--secondary-blue); margin-bottom: 20px;">Patient Medical Case</h3>
+            <div id="detailsContent">
+                <div class="detail-row"><span class="detail-label">Pet Name</span> <span class="detail-value" id="v-pet">-</span></div>
+                <div class="detail-row"><span class="detail-label">Owner Name</span> <span class="detail-value" id="v-owner">-</span></div>
+                <div class="detail-row"><span class="detail-label">Service</span> <span class="detail-value" id="v-service">-</span></div>
+                <div class="detail-row"><span class="detail-label">Visit Date</span> <span class="detail-value" id="v-date">-</span></div>
+                <div class="detail-row" style="border:none; flex-direction: column; gap: 10px; margin-top: 10px;">
+                    <span class="detail-label">Clinical Notes</span>
+                    <p id="v-notes" style="font-size: 14px; background: #f8fafc; padding: 15px; border-radius: 12px; color: #475569;">-</p>
+                </div>
+            </div>
+            <button onclick="closeDetailsModal()" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 25px;">Close Record</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 20px;"><i class="fas fa-history"></i> System Audit Logs</h3>
+            <div style="max-height: 300px; overflow-y: auto; background: #f8fafc; border-radius: 12px; padding: 10px;">
+                <table style="width: 100%; font-size: 12px; border-collapse: collapse;" id="auditLogTable">
+                    <tbody id="auditLogBody"></tbody>
+                </table>
+            </div>
+            <button onclick="toggleSettingsModal()" class="btn btn-primary" style="width: 100%; margin-top: 20px; justify-content: center;">Close</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="adminEditModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 20px;">Edit Profile</h3>
+            <label class="nav-label" style="color:gray">Full Name</label>
+            <input type="text" id="input-admin-name" class="styled-input" style="margin-bottom: 15px;">
+            <label class="nav-label" style="color:gray">Role</label>
+            <input type="text" id="input-admin-role" class="styled-input" style="margin-bottom: 20px;">
+            <div style="display: flex; gap: 10px;">
+                <button onclick="saveAdminProfile()" class="btn btn-primary" style="flex: 1; justify-content: center;">Save</button>
+                <button onclick="closeAdminModal()" class="btn" style="background:#eee; flex: 1; justify-content: center;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    let clinicalDatabase = [];
+
+    window.onload = () => {
+        loadAdminProfile();
+        initializeRecords();
+        renderAuditLogs();
+    };
+
+    function initializeRecords() {
+        const apps = JSON.parse(localStorage.getItem('vetify_appointments') || '[]');
+        const walkins = JSON.parse(localStorage.getItem('walkinQueue') || '[]');
+        
+        const isValid = (s) => ['Completed', 'Approved', 'Admitted'].includes(s);
+
+        const dataApps = apps.filter(a => isValid(a.status)).map(a => ({
+            pet: a.pet, type: "Appointment", service: a.service, owner: a.owner, date: a.date, status: a.status, notes: a.reason || "Scheduled appointment."
+        }));
+
+        const dataWalkins = walkins.filter(w => isValid(w.status)).map(w => ({
+            pet: w.petName, type: "Walk-in", service: w.service, owner: w.owner, date: w.date || "Today", status: w.status, notes: w.complaint || "Walk-in visit."
+        }));
+
+        clinicalDatabase = [...dataApps, ...dataWalkins].reverse();
+        renderTable(clinicalDatabase);
+    }
+
+    function renderTable(data) {
+        const body = document.getElementById('patientTableBody');
+        body.innerHTML = data.map((row, index) => `
+            <tr>
+                <td><div style="font-weight:700;">${row.pet}</div><div style="font-size:10px; color:var(--primary); font-weight:800;">${row.type}</div></td>
+                <td>${row.service}</td>
+                <td>${row.owner}</td>
+                <td>${row.date}</td>
+                <td><span class="status-badge" style="background:${getStatusBg(row.status)}; color:${getStatusColor(row.status)};">${row.status}</span></td>
+                <td><button class="btn btn-view" onclick="viewDetails(${index})"><i class="fas fa-eye"></i> View</button></td>
+            </tr>
+        `).join('') || '<tr><td colspan="6" style="text-align:center; padding:40px;">No records found.</td></tr>';
+    }
+
+    function filterTable() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const type = document.getElementById('typeFilter').value;
+        const date = document.getElementById('dateFilter').value;
+
+        const filtered = clinicalDatabase.filter(row => {
+            const matchesSearch = row.pet.toLowerCase().includes(search) || row.owner.toLowerCase().includes(search);
+            const matchesType = type === "" || row.type === type;
+            const matchesDate = date === "" || row.date === date;
+            return matchesSearch && matchesType && matchesDate;
+        });
+        renderTable(filtered);
+    }
+
+    function resetFilters() {
+        document.getElementById('searchInput').value = "";
+        document.getElementById('typeFilter').value = "";
+        document.getElementById('dateFilter').value = "";
+        renderTable(clinicalDatabase);
+    }
+
+    function downloadCSV() {
+        if(clinicalDatabase.length === 0) return alert("No data to export");
+        let csv = "Pet,Category,Service,Owner,Date,Status\n";
+        clinicalDatabase.forEach(row => {
+            csv += `${row.pet},${row.type},${row.service},${row.owner},${row.date},${row.status}\n`;
+        });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Medical_Records_${new Date().toISOString().split('T')[0]}.csv`;
+        a.click();
+        addAuditLog("EXPORT", "Exported medical records to CSV");
+    }
+
+    function addAuditLog(action, detail) {
+        const logs = JSON.parse(localStorage.getItem('vetify_logs') || '[]');
+        logs.unshift({ time: new Date().toLocaleString(), action, detail });
+        localStorage.setItem('vetify_logs', JSON.stringify(logs.slice(0, 50)));
+        renderAuditLogs();
+    }
+
+    function renderAuditLogs() {
+        const logs = JSON.parse(localStorage.getItem('vetify_logs') || '[]');
+        document.getElementById('auditLogBody').innerHTML = logs.map(l => `
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding:8px;">${l.time}</td>
+                <td style="padding:8px;"><b>${l.action}</b></td>
+                <td style="padding:8px;">${l.detail}</td>
+            </tr>
+        `).join('') || '<tr><td colspan="3" style="padding:20px; text-align:center;">No logs.</td></tr>';
+    }
+
+    /* --- UI HELPERS --- */
+    function getStatusBg(s) { return s === 'Completed' ? '#dcfce7' : '#e0f2fe'; }
+    function getStatusColor(s) { return s === 'Completed' ? '#16a34a' : '#0369a1'; }
+    function toggleSettingsModal() { document.getElementById('settingsModal').classList.toggle('active'); }
+    function openAdminModal() { document.getElementById('adminEditModal').classList.add('active'); }
+    function closeAdminModal() { document.getElementById('adminEditModal').classList.remove('active'); }
+    function handleLogout() { if(confirm("Logout?")) window.location.href = "login.html"; }
+
+    function loadAdminProfile() {
+        const name = localStorage.getItem('vetify_admin_name') || "Administrator";
+        const role = localStorage.getItem('vetify_admin_role') || "Clinic Manager";
+        document.getElementById('welcome-name').innerText = name;
+        document.getElementById('topbar-name').innerText = name;
+        document.getElementById('topbar-role').innerText = role;
+        document.getElementById('topbar-initials').innerText = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+    }
+
+    function saveAdminProfile() {
+        localStorage.setItem('vetify_admin_name', document.getElementById('input-admin-name').value);
+        localStorage.setItem('vetify_admin_role', document.getElementById('input-admin-role').value);
+        loadAdminProfile();
+        closeAdminModal();
+        addAuditLog("PROFILE", "Updated administrator profile");
+    }
+
+    function viewDetails(index) {
+        const r = clinicalDatabase[index];
+        document.getElementById('v-pet').innerText = r.pet;
+        document.getElementById('v-owner').innerText = r.owner;
+        document.getElementById('v-service').innerText = r.service;
+        document.getElementById('v-date').innerText = r.date;
+        document.getElementById('v-notes').innerText = r.notes;
+        document.getElementById('detailsModal').classList.add('active');
+    }
+    
+    function closeDetailsModal() { document.getElementById('detailsModal').classList.remove('active'); }
+</script>
+</body>
+</html>
