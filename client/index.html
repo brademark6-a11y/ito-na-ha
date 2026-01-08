@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetify - Pet Appointment System</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 500px; margin: 30px auto; padding: 20px; background-color: #f9f9f9; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #24b47e; text-align: center; margin-bottom: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #eee; }
+        input, select, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #ddd; box-sizing: border-box; font-size: 1rem; }
+        button { background-color: #24b47e; color: white; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #1f9a6c; transform: translateY(-1px); }
+        .appt-item { background: #f0fff4; padding: 10px; margin-top: 10px; border-radius: 6px; border-left: 4px solid #24b47e; font-size: 0.9em; }
+        label { font-size: 0.85em; font-weight: bold; color: #666; }
+    </style>
+</head>
+<body>
+
+    <h2>Vetify Portal</h2>
+
+    <div class="card" id="auth-section">
+        <h3>1. Access Your Account</h3>
+        <input type="email" id="email" placeholder="Enter Email">
+        <input type="password" id="password" placeholder="Enter Password">
+        <button onclick="signUp()">Register / Login</button>
+    </div>
+
+    <div class="card" id="booking-section">
+        <h3>2. Book New Appointment</h3>
+        <label>Pet Name</label>
+        <input type="text" id="petName" placeholder="e.g. Bantay">
+        <label>Pet Type</label>
+        <select id="petType">
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Others">Others</option>
+        </select>
+        <label>Date of Visit</label>
+        <input type="date" id="appointmentDate">
+        <button onclick="bookAppointment()">Confirm Appointment</button>
+    </div>
+
+    <div class="card">
+        <h3>3. Your Appointments</h3>
+        <button onclick="fetchAppointments()" style="background-color: #4a5568;">Refresh My List</button>
+        <div id="appointment-list">
+            <p style="text-align:center; color:gray;">No records yet. Click refresh after booking.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // --- MULA SA SCREENSHOTS MO ---
+        const SUPABASE_URL = 'https://wvgbxzuvakevjluiifsw.supabase.co'; //
+        const SUPABASE_KEY = 'sb_publishable_LZ0Fe6ht6T6FKYX8FdENsw_EoZTEdhb'; //
+
+        const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        async function signUp() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const { error } = await supabase.auth.signUp({ email, password });
+            if (error) alert("Error: " + error.message);
+            else alert("Account linked! Please confirm email if you haven't yet.");
+        }
+
+        async function bookAppointment() {
+            const petName = document.getElementById('petName').value;
+            const petType = document.getElementById('petType').value;
+            const apptDate = document.getElementById('appointmentDate').value;
+
+            const { data: { user } } = await supabase.auth.getUser();
+            if (!user) { alert("Please login first!"); return; }
+
+            const { error } = await supabase.from('appointments').insert([
+                { pet_name: petName, pet_type: petType, appointment_date: apptDate, user_id: user.id }
+            ]);
+
+            if (error) alert("Error: " + error.message);
+            else { alert("Booked successfully!"); fetchAppointments(); }
+        }
+
+        async function fetchAppointments() {
+            const { data, error } = await supabase.from('appointments').select('*');
+            const listDiv = document.getElementById('appointment-list');
+            listDiv.innerHTML = ""; 
+
+            if (data && data.length > 0) {
+                data.forEach(appt => {
+                    listDiv.innerHTML += `
+                        <div class="appt-item">
+                            <strong>${appt.pet_name}</strong> (${appt.pet_type})<br>
+                            📅 Date: ${appt.appointment_date}
+                        </div>`;
+                });
+            } else {
+                listDiv.innerHTML = "<p>No appointments found.</p>";
+            }
+        }
+    </script>
+</body>
+</html>

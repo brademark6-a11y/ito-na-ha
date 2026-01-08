@@ -2,33 +2,35 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Vetify | Interactive Admin Dashboard</title>
+    <title>MedAdmin | Interactive Admin Dashboard</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
-        :root {
-             --primary: #0ea5e9;
+          :root {
+            --primary: #0ea5e9;
+            --primary-dark: #0284c7;
             --brand-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
             --sidebar-hover: rgba(255, 255, 255, 0.15);
-            --bg-body: #f1f5f9;
+            --bg-body: #f8fafc;
             --text-main: #1e293b;
             --text-muted: #64748b;
             --white: #ffffff;
             --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
             --sidebar-width: 260px;
             --topbar-height: 70px;
-            --success: #22c55e;
-            --nav-hover-bg: rgba(255, 255, 255, 0.15);
+            --border-radius: 12px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.1);
         }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+ * {     margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: "Plus Jakarta Sans", sans-serif; background-color: var(--bg-body); color: var(--text-main); display: flex; }
-
        
         .logo-box { display: block; padding: 50 50px 50px; text-align: center; }
         .logo-box img { max-width: 200px; height: auto; filter: brightness(0) invert(1); }
-        
- /* --- FIXED & STEADY SIDEBAR --- */
+    /* --- FIXED & STEADY SIDEBAR --- */
 .sidebar { 
     width: var(--sidebar-width); 
     background: var(--brand-gradient); 
@@ -97,7 +99,6 @@
     border-color: rgba(255, 71, 71, 0.3);
     text-shadow: 0.5px 0 0 #ffc9c9;
 }
-        .nav-label { font-size: 11px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); font-weight: 800; margin: 20px 0 10px 10px; }
         /* --- MAIN --- */
         .main-container { margin-left: var(--sidebar-width); width: 100%; min-height: 100vh; }
         
@@ -123,7 +124,7 @@
         .btn-primary { background: var(--brand-gradient); color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
 
         /* --- STAT CARDS --- */
-        .stats-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 20px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 20px; }
         .stat-card { background: var(--white); padding: 15px; border-radius: 20px; border: 1px solid #e2e8f0; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.3s; }
         .stat-card:hover { transform: translateY(-5px); border-color: var(--primary); }
         .stat-card.active-filter { border-color: var(--primary); background: #f0f9ff; }
@@ -145,6 +146,8 @@
         .bg-success { background: #dcfce7; color: #166534; }
         .bg-info { background: #e0f2fe; color: #075985; }
         .bg-danger { background: #fee2e2; color: #991b1b; }
+        .bg-completed { background: #dcfce7; color: #166534; }
+        .bg-pending { background: #fef9c3; color: #ca8a04; }
 
         /* --- MODAL --- */
         .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 3000; }
@@ -153,25 +156,23 @@
     </style>
 </head>
 <body>
-
     <aside class="sidebar">
         <a href="#" class="logo-box"><img src="https://api.builder.io/api/v1/image/assets/TEMP/601e7ce376ebc12baea701438bda54aa021f45c3" alt="Logo"></a>
-       <nav class="sidebar-nav">
-    <p class="nav-label">Main Menu</p>
-    <a href="admin.dasboard.html" class="active"><i class="fas fa-th-large"></i> Dashboard</a>
-    <a href="admin.appointment.html"><i class="fas fa-calendar-alt"></i> Appointments</a>
-    <a href="admin.patient.html"><i class="fas fa-folder-open"></i> Patient Records</a>
-    
-    <p class="nav-label">Management</p>
-    <a href="admin.doctor.html"><i class="fas fa-user-md"></i> Doctors</a>
-    <a href="admin.consultant.html"><i class="fas fa-comment-medical"></i> Consultations</a>
-    <a href="admin.walk-in.html"><i class="fas fa-walking"></i> Walk-ins</a>
-    <a href="admin.DataDeletion.html"><i class="fas fa-user-shield"></i> Privacy Requests</a>
-    
-    <p class="nav-label" style="margin-top: 25px;">Account</p>
-    <a href="javascript:void(0)" onclick="toggleSettingsModal()"><i class="fas fa-cog"></i> Settings & Logs</a>
-    <a href="javascript:void(0)" onclick="handleLogout()" style="color: #ffc9c9;"><i class="fas fa-sign-out-alt"></i> Logout</a>
-</nav>
+        <nav class="sidebar-nav">
+            <p class="nav-label">Main Menu</p>
+            <a href="admin.dasboard.html" class="active"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="admin.appointment.html"><i class="fas fa-calendar-alt"></i> Appointments</a>
+            <a href="admin.patient.html"><i class="fas fa-user-injured"></i> Patient Records</a>
+            
+            <p class="nav-label">Management</p>
+            <a href="admin.doctor.html"><i class="fas fa-user-md"></i> Doctors</a>
+            <a href="admin.consultant.html"><i class="fas fa-comment-medical"></i> Consultations</a>
+            <a href="admin.DataDeletion.html"><i class="fas fa-user-shield"></i> Privacy Requests</a>
+            
+            <p class="nav-label" style="margin-top: 25px;">Account</p>
+            <a href="javascript:void(0)" onclick="toggleSettingsModal()"><i class="fas fa-cog"></i> Settings & Logs</a>
+            <a href="javascript:void(0)" onclick="handleLogout()" style="color: #ffc9c9;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </nav>
     </aside>
 
     <div class="main-container">
@@ -185,7 +186,7 @@
                     <p id="topbar-name" style="font-size:14px; font-weight:800; margin-bottom: 2px;">Admin User</p>
                     <div style="display: flex; align-items: center; justify-content: flex-end; gap: 5px;">
                         <span style="width: 8px; height: 8px; background: var(--success); border-radius: 50%;"></span>
-                        <small id="topbar-role" style="color: var(--text-muted); font-weight: 600; font-size: 11px;">Clinic Manager</small>
+                        <small id="topbar-role" style="color: var(--text-muted); font-weight: 600; font-size: 11px;">Hospital Manager</small>
                     </div>
                 </div>
                 <div id="topbar-initials" style="width:45px; height:45px; background:var(--brand-gradient); border-radius:12px; color:white; display:flex; align-items:center; justify-content:center; font-weight:800; font-size: 16px; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);">
@@ -203,7 +204,7 @@
                 <input type="text" id="input-admin-role" class="styled-input" style="margin-bottom: 20px;">
 
                 <div style="background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
-                    <p style="font-size: 11px; font-weight: 800; color: #64748b; margin-bottom: 8px;">CLINIC MANAGEMENT</p>
+                    <p style="font-size: 11px; font-weight: 800; color: #64748b; margin-bottom: 8px;">SERVICE MANAGEMENT</p>
                     <button onclick="openServiceModalFromProfile()" style="width: 100%; padding: 12px; background: #0ea5e9; color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">
                         <i class="fas fa-concierge-bell"></i> Manage Services
                     </button>
@@ -219,11 +220,11 @@
         <div class="modal-overlay" id="serviceModal">
             <div class="modal-content" style="max-width: 450px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                    <h3><i class="fas fa-concierge-bell"></i> Clinic Services</h3>
+                    <h3><i class="fas fa-concierge-bell"></i> Manage Services</h3>
                     <i class="fas fa-times" onclick="toggleServiceModal()" style="cursor: pointer; color: #64748b;"></i>
                 </div>
                 <label class="modal-label">Service Name</label>
-                <input type="text" id="newServiceName" placeholder="e.g., Dental Cleaning" class="styled-input" style="margin-bottom: 15px;">
+                <input type="text" id="newServiceName" placeholder="e.g., General Check-up" class="styled-input" style="margin-bottom: 15px;">
                 <label class="modal-label">Description</label>
                 <textarea id="newServiceDesc" placeholder="Describe this service..." class="styled-input" style="height: 80px; resize: none; margin-bottom: 15px;"></textarea>
                 <button class="btn-primary" onclick="addNewService()" style="width: 100%; justify-content: center; background: #22c55e; border:none;">+ Add Service</button>
@@ -276,24 +277,20 @@
         <main class="content-wrapper">
             <div class="stats-grid">
                 <div class="stat-card" id="card-total" onclick="filterList('total')">
-                    <div class="stat-icon" style="background:#e0f2fe; color:#0ea5e9;"><i class="fas fa-check-circle"></i></div>
-                    <div class="stat-info"><p>Appointments</p><h3 id="count-total">0</h3></div>
+                    <div class="stat-icon" style="background:#dcfce7; color:#166534;"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-info"><p>Completed Appointments</p><h3 id="count-total">0</h3></div>
                 </div>
                 <div class="stat-card" id="card-pending" onclick="filterList('pending')">
                     <div class="stat-icon" style="background:#fef9c3; color:#ca8a04;"><i class="fas fa-clock"></i></div>
                     <div class="stat-info"><p>Pending</p><h3 id="count-pending">0</h3></div>
                 </div>
-                <div class="stat-card" id="card-pets" onclick="filterList('pets')">
-                    <div class="stat-icon" style="background:#dcfce7; color:#16a34a;"><i class="fas fa-paw"></i></div>
-                    <div class="stat-info"><p>Records</p><h3 id="count-pets">0</h3></div>
+                <div class="stat-card" id="card-patients" onclick="filterList('patients')">
+                    <div class="stat-icon" style="background:#e0f2fe; color:#0ea5e9;"><i class="fas fa-user-injured"></i></div>
+                    <div class="stat-info"><p>Patient Records</p><h3 id="count-patients">0</h3></div>
                 </div>
                 <div class="stat-card" id="card-consults" onclick="filterList('consults')">
                     <div class="stat-icon" style="background:#f1f5f9; color:#475569;"><i class="fas fa-notes-medical"></i></div>
-                    <div class="stat-info"><p>Consults</p><h3 id="count-consults">0</h3></div>
-                </div>
-                <div class="stat-card" id="card-walkins" onclick="filterList('walkins')">
-                    <div class="stat-icon" style="background:#ede9fe; color:#7c3aed;"><i class="fas fa-walking"></i></div>
-                    <div class="stat-info"><p>Walk-ins</p><h3 id="count-walkins">0</h3></div>
+                    <div class="stat-info"><p>Consultations</p><h3 id="count-consults">0</h3></div>
                 </div>
                 <div class="stat-card" id="card-doclist" onclick="filterList('doclist')">
                     <div class="stat-icon" style="background:#ffedd5; color:#ea580c;"><i class="fas fa-user-md"></i></div>
@@ -326,15 +323,15 @@
 <script>
 let currentDataType = 'total';
 let rawFilteredList = [];
-let data = { appointments: [], walkins: [], permanent: [], consultations: [], doclist: [], privacyRequests: [] };
+let data = { appointments: [], permanent: [], consultations: [], doclist: [], privacyRequests: [] };
 
 function loadAllData() {
+    // Load appointments from vetify_appointments (same as appointments page)
     data.appointments = JSON.parse(localStorage.getItem('vetify_appointments') || '[]');
-    data.walkins = JSON.parse(localStorage.getItem('walkinQueue') || '[]');
-    data.permanent = JSON.parse(localStorage.getItem('permanentRecords') || '[]');
-    data.consultations = JSON.parse(localStorage.getItem('vetAppointments') || '[]');
-    data.doclist = JSON.parse(localStorage.getItem('vetify_doctors') || '[]');
-    data.privacyRequests = JSON.parse(localStorage.getItem('vetify_privacy_requests') || '[]');
+    data.permanent = JSON.parse(localStorage.getItem('patientRecords') || '[]');
+    data.consultations = JSON.parse(localStorage.getItem('medicalConsultations') || '[]');
+    data.doclist = JSON.parse(localStorage.getItem('medify_doctors') || '[]');
+    data.privacyRequests = JSON.parse(localStorage.getItem('medify_privacy_requests') || '[]');
 
     loadAdminProfile();
     updateCounters();
@@ -344,7 +341,7 @@ function loadAllData() {
 /* --- ADMIN PROFILE --- */
 function openAdminModal() {
     document.getElementById('input-admin-name').value = localStorage.getItem('vetify_admin_name') || "Admin User";
-    document.getElementById('input-admin-role').value = localStorage.getItem('vetify_admin_role') || "Clinic Manager";
+    document.getElementById('input-admin-role').value = localStorage.getItem('vetify_admin_role') || "Hospital Manager";
     document.getElementById('adminEditModal').classList.add('active');
 }
 
@@ -365,7 +362,7 @@ function saveAdminProfile() {
 
 function loadAdminProfile() {
     const name = localStorage.getItem('vetify_admin_name') || "Admin User";
-    const role = localStorage.getItem('vetify_admin_role') || "Clinic Manager";
+    const role = localStorage.getItem('vetify_admin_role') || "Hospital Manager";
     document.getElementById('welcome-name').innerText = name;
     document.getElementById('topbar-name').innerText = name;
     document.getElementById('topbar-role').innerText = role;
@@ -386,9 +383,9 @@ function addNewService() {
     const name = document.getElementById('newServiceName').value.trim();
     const desc = document.getElementById('newServiceDesc').value.trim();
     if (!name) return alert("Enter service name.");
-    let services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
-    services.push({ name, description: desc || "Professional care." });
-    localStorage.setItem('vetify_services_v2', JSON.stringify(services));
+    let services = JSON.parse(localStorage.getItem('vetify_services') || '[]');
+    services.push({ name, description: desc || "Medical service." });
+    localStorage.setItem('vetify_services', JSON.stringify(services));
     
     addAuditLog("SERVICE_ADDED", `New service created: ${name}`);
     document.getElementById('newServiceName').value = '';
@@ -397,7 +394,7 @@ function addNewService() {
 }
 
 function renderServiceList() {
-    const services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+    const services = JSON.parse(localStorage.getItem('vetify_services') || '[]');
     document.getElementById('serviceListContainer').innerHTML = services.map(s => `
         <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:13px; padding: 12px; background: #f8fafc; border-radius: 10px;">
             <div><strong>${s.name}</strong></div>
@@ -407,8 +404,8 @@ function renderServiceList() {
 }
 
 function deleteService(name) {
-    let services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
-    localStorage.setItem('vetify_services_v2', JSON.stringify(services.filter(s => s.name !== name)));
+    let services = JSON.parse(localStorage.getItem('vetify_services') || '[]');
+    localStorage.setItem('vetify_services', JSON.stringify(services.filter(s => s.name !== name)));
     addAuditLog("SERVICE_DELETED", `Service removed: ${name}`);
     renderServiceList();
 }
@@ -473,14 +470,26 @@ function clearBreaches() {
     displayBreaches();
 }
 
-/* --- TABLE & UI LOGIC --- */
+/* ==== DASHBOARD COUNTERS AND TABLES ==== */
 function updateCounters() {
-    document.getElementById('count-total').innerText = data.appointments.filter(a => a.status === 'Confirmed' || a.status === 'Completed').length;
-    document.getElementById('count-pending').innerText = data.appointments.filter(a => a.status === 'Pending').length;
-    document.getElementById('count-pets').innerText = data.permanent.length;
+    // Count completed appointments
+    const completedAppointments = data.appointments.filter(a => a.status === 'Completed').length;
+    document.getElementById('count-total').innerText = completedAppointments;
+    
+    // Count pending appointments
+    const pendingAppointments = data.appointments.filter(a => a.status === 'Pending').length;
+    document.getElementById('count-pending').innerText = pendingAppointments;
+    
+    // Count patient records
+    document.getElementById('count-patients').innerText = data.permanent.length;
+    
+    // Count consultations
     document.getElementById('count-consults').innerText = data.consultations.length;
-    document.getElementById('count-walkins').innerText = data.walkins.length;
+    
+    // Count doctors
     document.getElementById('count-docs').innerText = data.doclist.length;
+    
+    // Count privacy requests
     document.getElementById('count-privacy').innerText = data.privacyRequests.length;
 }
 
@@ -491,13 +500,42 @@ function filterList(type) {
     document.getElementById(`card-${type}`)?.classList.add('active-filter');
 
     let headers = [];
-    if (type === 'total') { headers = ['Pet', 'Service', 'Owner', 'Status']; rawFilteredList = data.appointments.filter(a => a.status === 'Confirmed' || a.status === 'Completed'); }
-    else if (type === 'pending') { headers = ['Pet', 'Service', 'Owner', 'Status']; rawFilteredList = data.appointments.filter(a => a.status === 'Pending'); }
-    else if (type === 'walkins') { headers = ['Ticket', 'Pet', 'Owner', 'Action']; rawFilteredList = data.walkins; }
-    else if (type === 'pets') { headers = ['Pet', 'Owner', 'Phone', 'Date']; rawFilteredList = data.permanent; }
-    else if (type === 'privacy') { headers = ['Client', 'Type', 'Date', 'Action']; rawFilteredList = data.privacyRequests; }
-    else if (type === 'doclist') { headers = ['Doctor', 'Spec', 'Sched', 'Status']; rawFilteredList = data.doclist; }
-    else if (type === 'consults') { headers = ['Pet', 'Owner', 'Status']; rawFilteredList = data.consultations; }
+    if (type === 'total') { 
+        headers = ['Patient', 'Service', 'Doctor', 'Completed Date', 'Status']; 
+        rawFilteredList = data.appointments
+            .filter(a => a.status === 'Completed')
+            .map(a => ({
+                ...a,
+                completedDate: a.completedAt ? new Date(a.completedAt).toLocaleDateString() : 'N/A',
+                completedBy: a.completedBy || 'System'
+            })); 
+        document.getElementById('table-title').textContent = 'Completed Appointments';
+    }
+    else if (type === 'pending') { 
+        headers = ['Patient', 'Service', 'Schedule', 'Doctor', 'Status']; 
+        rawFilteredList = data.appointments.filter(a => a.status === 'Pending'); 
+        document.getElementById('table-title').textContent = 'Pending Appointments';
+    }
+    else if (type === 'patients') { 
+        headers = ['Patient', 'Owner', 'Contact', 'Last Visit']; 
+        rawFilteredList = data.permanent; 
+        document.getElementById('table-title').textContent = 'Patient Records';
+    }
+    else if (type === 'privacy') { 
+        headers = ['Patient', 'Type', 'Date', 'Action']; 
+        rawFilteredList = data.privacyRequests; 
+        document.getElementById('table-title').textContent = 'Privacy Requests';
+    }
+    else if (type === 'doclist') { 
+        headers = ['Doctor', 'Specialization', 'Schedule', 'Status']; 
+        rawFilteredList = data.doclist; 
+        document.getElementById('table-title').textContent = 'Doctors List';
+    }
+    else if (type === 'consults') { 
+        headers = ['Patient', 'Contact', 'Status']; 
+        rawFilteredList = data.consultations; 
+        document.getElementById('table-title').textContent = 'Consultations';
+    }
 
     head.innerHTML = `<tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>`;
     renderTable(rawFilteredList);
@@ -507,14 +545,36 @@ function renderTable(list) {
     const body = document.getElementById('table-body');
     body.innerHTML = list.map((item, i) => {
         let row = '';
-        const p = item.petName || item.pet || 'N/A';
-        const o = item.ownerName || item.owner || 'Unknown';
-        if (currentDataType === 'total' || currentDataType === 'pending') row = `<td><b>${p}</b></td><td>${item.service}</td><td>${o}</td><td><span class="status-pill bg-success">${item.status}</span></td>`;
-        else if (currentDataType === 'walkins') row = `<td>#${item.ticket || 'W'}</td><td><b>${p}</b></td><td>${o}</td><td><button class="status-pill bg-info">Admit</button></td>`;
-        else if (currentDataType === 'pets') row = `<td><b>${p}</b></td><td>${o}</td><td>${item.phone || 'N/A'}</td><td>${item.admittedAt || 'N/A'}</td>`;
-        else if (currentDataType === 'privacy') row = `<td><b>${item.clientName}</b></td><td><span class="status-pill bg-danger">ERASURE</span></td><td>${item.date || 'Today'}</td><td><button class="status-pill bg-danger">WIPE</button></td>`;
-        else if (currentDataType === 'doclist') row = `<td><b>Dr. ${item.name}</b></td><td>${item.spec}</td><td>${item.sched}</td><td><span class="status-pill bg-success">Active</span></td>`;
-        else if (currentDataType === 'consults') row = `<td><b>${p}</b></td><td>${o}</td><td><span class="status-pill bg-info">View</span></td>`;
+        const patient = item.patientName || item.petName || item.patient || 'N/A';
+        const contact = item.contactName || item.ownerName || item.contact || 'Unknown';
+        
+        if (currentDataType === 'total') {
+            // Completed appointments
+            row = `
+                <td><b>${patient}</b><br><small>${contact}</small></td>
+                <td>${item.service}</td>
+                <td>${item.doctor || 'N/A'}</td>
+                <td>${item.completedDate || 'N/A'}<br><small>by ${item.completedBy || 'System'}</small></td>
+                <td><span class="status-pill bg-completed">Completed</span></td>
+            `;
+        }
+        else if (currentDataType === 'pending') {
+            // Pending appointments
+            row = `<td><b>${patient}</b><br><small>${contact}</small></td><td>${item.service}</td><td>${item.date} ${item.time}</td><td>${item.doctor || 'N/A'}</td><td><span class="status-pill bg-pending">Pending</span></td>`;
+        }
+        else if (currentDataType === 'patients') {
+            // Patient records
+            row = `<td><b>${patient}</b></td><td>${contact}</td><td>${item.phone || 'N/A'}</td><td>${item.lastVisit || item.admittedAt || 'N/A'}</td>`;
+        }
+        else if (currentDataType === 'privacy') {
+            row = `<td><b>${item.patientName}</b></td><td><span class="status-pill bg-danger">ERASURE</span></td><td>${item.date || 'Today'}</td><td><button class="status-pill bg-danger">WIPE</button></td>`;
+        }
+        else if (currentDataType === 'doclist') {
+            row = `<td><b>Dr. ${item.name}</b></td><td>${item.specialization || item.spec}</td><td>${item.schedule || item.sched}</td><td><span class="status-pill bg-success">Active</span></td>`;
+        }
+        else if (currentDataType === 'consults') {
+            row = `<td><b>${patient}</b></td><td>${contact}</td><td><span class="status-pill bg-info">View</span></td>`;
+        }
         return `<tr>${row}</tr>`;
     }).join('');
     document.getElementById('record-count').innerText = `${list.length} Records Found`;
@@ -533,6 +593,7 @@ function handleLogout() {
     }
 }
 
+// Initialize on page load
 window.onload = loadAllData;
 </script>
 </body>

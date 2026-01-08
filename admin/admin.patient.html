@@ -159,28 +159,92 @@
         .detail-label { font-weight: 800; font-size: 12px; color: var(--text-muted); text-transform: uppercase; }
         
         .styled-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #e2e8f0; font-family: inherit; }
+        
+        /* --- ADDITIONAL STYLES --- */
+        .stats-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .stat-info h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .stat-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        
+        .btn-mark-incomplete {
+            background: #f59e0b;
+            color: white;
+            margin-top: 10px;
+        }
+        
+        .record-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-delete {
+            background: var(--danger);
+            color: white;
+            padding: 6px 12px;
+        }
+        
+        .btn-edit {
+            background: #8b5cf6;
+            color: white;
+            padding: 6px 12px;
+        }
     </style>
 </head>
 <body>
-
     <aside class="sidebar">
-        <a href="#" class="logo-box"><img src="https://api.builder.io/api/v1/image/assets/TEMP/601e7ce376ebc12baea701438bda54aa021f45c3" alt="Logo"></a>
-        <nav class="sidebar-nav">
-            <p class="nav-label">Main Menu</p>
-            <a href="admin.dashboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
-            <a href="admin.appointment.html"><i class="fas fa-calendar-alt"></i> Appointments</a>
-            <a href="admin.patient.html" class="active"><i class="fas fa-folder-open"></i> Patient Records</a>
-            
-            <p class="nav-label">Management</p>
-            <a href="admin.doctor.html"><i class="fas fa-user-md"></i> Doctors</a>
-            <a href="admin.consultant.html"><i class="fas fa-comment-medical"></i> Consultations</a>
-            <a href="admin.walk-in.html"><i class="fas fa-walking"></i> Walk-ins</a>
-            <a href="admin.DataDeletion.html"><i class="fas fa-user-shield"></i> Privacy Requests</a>
-            
-            <p class="nav-label">Account</p>
-            <a href="javascript:void(0)" onclick="toggleSettingsModal()"><i class="fas fa-cog"></i> Settings & Logs</a>
-            <a href="javascript:void(0)" onclick="handleLogout()" style="color: #ffc9c9;"><i class="fas fa-sign-out-alt"></i> Logout</a>
-        </nav>
+    <a href="#" class="logo-box"><img src="https://api.builder.io/api/v1/image/assets/TEMP/601e7ce376ebc12baea701438bda54aa021f45c3" alt="Logo"></a>
+    <nav class="sidebar-nav">
+     <p class="nav-label">Main Menu</p>
+     <a href="admin.dasboard.html" class="active"><i class="fas fa-th-large"></i> Dashboard</a>
+     <a href="admin.appointment.html"><i class="fas fa-calendar-alt"></i> Appointments</a>
+     <a href="admin.patient.html"><i class="fas fa-folder-open"></i> Patient Records</a>
+    
+     <p class="nav-label">Management</p>
+     <a href="admin.doctor.html"><i class="fas fa-user-md"></i> Doctors</a>
+     <a href="admin.consultant.html"><i class="fas fa-comment-medical"></i> Consultations</a>
+     <a href="admin.walk-in.html"><i class="fas fa-walking"></i> Walk-ins</a>
+     <a href="admin.DataDeletion.html"><i class="fas fa-user-shield"></i> Privacy Requests</a>
+    
+     <p class="nav-label" style="margin-top: 25px;">Account</p>
+     <a href="javascript:void(0)" onclick="toggleSettingsModal()"><i class="fas fa-cog"></i> Settings & Logs</a>
+     <a href="javascript:void(0)" onclick="handleLogout()" style="color: #ffc9c9;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+   </nav>
     </aside>
 
     <div class="main-container">
@@ -204,21 +268,53 @@
         <main class="content-wrapper">
             <div style="margin-bottom: 25px; display: flex; justify-content: space-between; align-items: flex-end;">
                 <div>
-                    <h1 style="font-size: 24px; font-weight: 800;">Medical Records</h1>
-                    <p style="color: var(--text-muted); font-size: 14px;">Review completed clinical histories.</p>
+                    <h1 style="font-size: 24px; font-weight: 800;">Completed Medical Records</h1>
+                    <p style="color: var(--text-muted); font-size: 14px;">All finalized appointments and walk-in consultations.</p>
                 </div>
                 <button class="btn btn-download" onclick="downloadCSV()">
-                    <i class="fas fa-cloud-download-alt"></i> Export CSV
+                    <i class="fas fa-cloud-download-alt"></i> Export All Records
                 </button>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--success);">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalCompleted">0</h3>
+                        <p>Total Completed</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--primary);">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalAppointments">0</h3>
+                        <p>Appointments</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: #8b5cf6;">
+                        <i class="fas fa-walking"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalWalkins">0</h3>
+                        <p>Walk-in Visits</p>
+                    </div>
+                </div>
             </div>
 
             <section class="filter-container">
                 <div class="filter-group">
                     <label>Search Records</label>
-                    <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Pet or Owner..." class="styled-input">
+                    <input type="text" id="searchInput" onkeyup="filterTable()" placeholder="Pet name, owner, or service..." class="styled-input">
                 </div>
                 <div class="filter-group">
-                    <label>Category</label>
+                    <label>Visit Type</label>
                     <select id="typeFilter" onchange="filterTable()" class="styled-input">
                         <option value="">All Types</option>
                         <option value="Appointment">Appointment</option>
@@ -226,8 +322,17 @@
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label>Date</label>
+                    <label>Date Range</label>
                     <input type="date" id="dateFilter" onchange="filterTable()" class="styled-input">
+                </div>
+                <div class="filter-group">
+                    <label>Status</label>
+                    <select id="statusFilter" onchange="filterTable()" class="styled-input">
+                        <option value="">All Status</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Admitted">Admitted</option>
+                        <option value="Discharged">Discharged</option>
+                    </select>
                 </div>
                 <button class="btn" style="background: #f1f5f9;" onclick="resetFilters()"><i class="fas fa-sync-alt"></i></button>
             </section>
@@ -236,12 +341,14 @@
                 <table class="record-table">
                     <thead>
                         <tr>
-                            <th>Pet & Category</th>
+                            <th>Pet Name</th>
+                            <th>Visit Type</th>
                             <th>Medical Service</th>
                             <th>Owner</th>
                             <th>Visit Date</th>
+                            <th>Completed Date</th>
                             <th>Status</th>
-                            <th>Action</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody id="patientTableBody"></tbody>
@@ -252,18 +359,51 @@
 
     <div class="modal-overlay" id="detailsModal">
         <div class="modal-card">
-            <h3 id="det-title" style="font-size: 20px; font-weight: 800; color: var(--secondary-blue); margin-bottom: 20px;">Patient Medical Case</h3>
+            <h3 id="det-title" style="font-size: 20px; font-weight: 800; color: var(--secondary-blue); margin-bottom: 20px;">
+                <i class="fas fa-folder-medical"></i> Medical Record Details
+            </h3>
             <div id="detailsContent">
-                <div class="detail-row"><span class="detail-label">Pet Name</span> <span class="detail-value" id="v-pet">-</span></div>
-                <div class="detail-row"><span class="detail-label">Owner Name</span> <span class="detail-value" id="v-owner">-</span></div>
-                <div class="detail-row"><span class="detail-label">Service</span> <span class="detail-value" id="v-service">-</span></div>
-                <div class="detail-row"><span class="detail-label">Visit Date</span> <span class="detail-value" id="v-date">-</span></div>
+                <div class="detail-row">
+                    <span class="detail-label">Pet Name</span> 
+                    <span class="detail-value" id="v-pet">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Owner Name</span> 
+                    <span class="detail-value" id="v-owner">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Visit Type</span> 
+                    <span class="detail-value" id="v-type">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Medical Service</span> 
+                    <span class="detail-value" id="v-service">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Visit Date</span> 
+                    <span class="detail-value" id="v-date">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Completed Date</span> 
+                    <span class="detail-value" id="v-completed-date">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Completed By</span> 
+                    <span class="detail-value" id="v-completed-by">-</span>
+                </div>
                 <div class="detail-row" style="border:none; flex-direction: column; gap: 10px; margin-top: 10px;">
-                    <span class="detail-label">Clinical Notes</span>
-                    <p id="v-notes" style="font-size: 14px; background: #f8fafc; padding: 15px; border-radius: 12px; color: #475569;">-</p>
+                    <span class="detail-label">Clinical Notes & Diagnosis</span>
+                    <p id="v-notes" style="font-size: 14px; background: #f8fafc; padding: 15px; border-radius: 12px; color: #475569; white-space: pre-line;">-</p>
                 </div>
             </div>
-            <button onclick="closeDetailsModal()" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 25px;">Close Record</button>
+            <div style="display: flex; gap: 10px; margin-top: 25px;">
+                <button onclick="closeDetailsModal()" class="btn btn-primary" style="flex: 1; justify-content: center;">
+                    <i class="fas fa-times"></i> Close
+                </button>
+                <button onclick="deleteRecord()" class="btn btn-delete" style="flex: 1; justify-content: center;" id="btnDelete">
+                    <i class="fas fa-trash"></i> Delete Record
+                </button>
+            </div>
         </div>
     </div>
 
@@ -272,6 +412,14 @@
             <h3 style="margin-bottom: 20px;"><i class="fas fa-history"></i> System Audit Logs</h3>
             <div style="max-height: 300px; overflow-y: auto; background: #f8fafc; border-radius: 12px; padding: 10px;">
                 <table style="width: 100%; font-size: 12px; border-collapse: collapse;" id="auditLogTable">
+                    <thead>
+                        <tr style="background: #e2e8f0;">
+                            <th style="padding: 8px;">Time</th>
+                            <th style="padding: 8px;">Action</th>
+                            <th style="padding: 8px;">Details</th>
+                            <th style="padding: 8px;">User</th>
+                        </tr>
+                    </thead>
                     <tbody id="auditLogBody"></tbody>
                 </table>
             </div>
@@ -294,107 +442,344 @@
     </div>
 
 <script>
-    let clinicalDatabase = [];
+    let completedRecords = [];
+    let currentViewingIndex = -1;
 
     window.onload = () => {
         loadAdminProfile();
-        initializeRecords();
+        loadCompletedRecords();
         renderAuditLogs();
     };
 
-    function initializeRecords() {
-        const apps = JSON.parse(localStorage.getItem('vetify_appointments') || '[]');
+    function loadCompletedRecords() {
+        // Load from dedicated completed records storage
+        const storedRecords = JSON.parse(localStorage.getItem('vetify_completed_records') || '[]');
+        
+        // Also check appointments and walk-ins for any "Completed" status
+        const appointments = JSON.parse(localStorage.getItem('vetify_appointments') || '[]');
         const walkins = JSON.parse(localStorage.getItem('walkinQueue') || '[]');
         
-        const isValid = (s) => ['Completed', 'Approved', 'Admitted'].includes(s);
-
-        const dataApps = apps.filter(a => isValid(a.status)).map(a => ({
-            pet: a.pet, type: "Appointment", service: a.service, owner: a.owner, date: a.date, status: a.status, notes: a.reason || "Scheduled appointment."
-        }));
-
-        const dataWalkins = walkins.filter(w => isValid(w.status)).map(w => ({
-            pet: w.petName, type: "Walk-in", service: w.service, owner: w.owner, date: w.date || "Today", status: w.status, notes: w.complaint || "Walk-in visit."
-        }));
-
-        clinicalDatabase = [...dataApps, ...dataWalkins].reverse();
-        renderTable(clinicalDatabase);
+        // Get completed appointments
+        const completedApps = appointments
+            .filter(a => a.status === 'Completed')
+            .map(a => ({
+                id: a.id || Date.now(),
+                pet: a.pet || 'Unknown',
+                type: "Appointment",
+                service: a.service || 'General Checkup',
+                owner: a.owner || 'Unknown',
+                date: a.date || 'Unknown',
+                status: a.status,
+                notes: a.clinicalNotes || a.reason || "Appointment completed.",
+                completedDate: a.completedDate || a.date,
+                completedBy: a.completedBy || 'System',
+                originalData: a
+            }));
+        
+        // Get completed walk-ins
+        const completedWalkins = walkins
+            .filter(w => w.status === 'Completed')
+            .map(w => ({
+                id: w.id || Date.now(),
+                pet: w.petName || 'Unknown',
+                type: "Walk-in",
+                service: w.service || 'Walk-in Consultation',
+                owner: w.owner || 'Unknown',
+                date: w.date || new Date().toISOString().split('T')[0],
+                status: w.status,
+                notes: w.clinicalNotes || w.complaint || "Walk-in visit completed.",
+                completedDate: w.completedDate || w.date,
+                completedBy: w.completedBy || 'System',
+                originalData: w
+            }));
+        
+        // Combine all completed records
+        completedRecords = [...storedRecords, ...completedApps, ...completedWalkins];
+        
+        // Remove duplicates by ID and date
+        const uniqueRecords = new Map();
+        completedRecords.forEach(record => {
+            const key = `${record.id}-${record.date}`;
+            if (!uniqueRecords.has(key)) {
+                uniqueRecords.set(key, record);
+            }
+        });
+        
+        completedRecords = Array.from(uniqueRecords.values())
+            .sort((a, b) => new Date(b.completedDate || b.date) - new Date(a.completedDate || a.date));
+        
+        // Update statistics
+        updateStatistics();
+        
+        // Render table
+        renderTable();
     }
 
-    function renderTable(data) {
+    function updateStatistics() {
+        const totalCompleted = completedRecords.length;
+        const totalAppointments = completedRecords.filter(r => r.type === 'Appointment').length;
+        const totalWalkins = completedRecords.filter(r => r.type === 'Walk-in').length;
+        
+        document.getElementById('totalCompleted').textContent = totalCompleted;
+        document.getElementById('totalAppointments').textContent = totalAppointments;
+        document.getElementById('totalWalkins').textContent = totalWalkins;
+    }
+
+    function renderTable() {
         const body = document.getElementById('patientTableBody');
-        body.innerHTML = data.map((row, index) => `
+        
+        if (completedRecords.length === 0) {
+            body.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:40px;">
+                <i class="fas fa-folder-open" style="font-size: 40px; color: #cbd5e1; margin-bottom: 15px; display: block;"></i>
+                <p style="color: var(--text-muted); font-size: 14px;">No completed records found.</p>
+                <p style="color: var(--text-muted); font-size: 12px; margin-top: 5px;">Completed appointments and walk-ins will appear here.</p>
+            </td></tr>`;
+            return;
+        }
+
+        body.innerHTML = completedRecords.map((record, index) => `
             <tr>
-                <td><div style="font-weight:700;">${row.pet}</div><div style="font-size:10px; color:var(--primary); font-weight:800;">${row.type}</div></td>
-                <td>${row.service}</td>
-                <td>${row.owner}</td>
-                <td>${row.date}</td>
-                <td><span class="status-badge" style="background:${getStatusBg(row.status)}; color:${getStatusColor(row.status)};">${row.status}</span></td>
-                <td><button class="btn btn-view" onclick="viewDetails(${index})"><i class="fas fa-eye"></i> View</button></td>
+                <td>
+                    <div style="font-weight:700;">${record.pet}</div>
+                    <div style="font-size:11px; color:var(--text-muted);">${record.owner}</div>
+                </td>
+                <td>
+                    <span style="font-size:10px; color:${record.type === 'Appointment' ? 'var(--primary)' : '#8b5cf6'}; font-weight:800; padding: 3px 8px; background: ${record.type === 'Appointment' ? '#e0f2fe' : '#f3e8ff'}; border-radius: 6px;">
+                        ${record.type}
+                    </span>
+                </td>
+                <td>${record.service}</td>
+                <td>${record.owner}</td>
+                <td>${record.date}</td>
+                <td>${record.completedDate || record.date}</td>
+                <td>
+                    <span class="status-badge" style="background:#dcfce7; color:#16a34a;">
+                        ${record.status}
+                    </span>
+                </td>
+                <td>
+                    <div class="record-actions">
+                        <button class="btn btn-view" onclick="viewDetails(${index})">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn btn-delete" onclick="confirmDelete(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
             </tr>
-        `).join('') || '<tr><td colspan="6" style="text-align:center; padding:40px;">No records found.</td></tr>';
+        `).join('');
     }
 
     function filterTable() {
         const search = document.getElementById('searchInput').value.toLowerCase();
         const type = document.getElementById('typeFilter').value;
         const date = document.getElementById('dateFilter').value;
+        const status = document.getElementById('statusFilter').value;
 
-        const filtered = clinicalDatabase.filter(row => {
-            const matchesSearch = row.pet.toLowerCase().includes(search) || row.owner.toLowerCase().includes(search);
-            const matchesType = type === "" || row.type === type;
-            const matchesDate = date === "" || row.date === date;
-            return matchesSearch && matchesType && matchesDate;
+        const filtered = completedRecords.filter(record => {
+            const matchesSearch = 
+                record.pet.toLowerCase().includes(search) || 
+                record.owner.toLowerCase().includes(search) ||
+                record.service.toLowerCase().includes(search);
+            
+            const matchesType = type === "" || record.type === type;
+            const matchesDate = date === "" || record.date === date;
+            const matchesStatus = status === "" || record.status === status;
+            
+            return matchesSearch && matchesType && matchesDate && matchesStatus;
         });
-        renderTable(filtered);
+        
+        renderFilteredTable(filtered);
+    }
+
+    function renderFilteredTable(data) {
+        const body = document.getElementById('patientTableBody');
+        
+        if (data.length === 0) {
+            body.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:40px;">
+                No matching records found. Try different filters.
+            </td></tr>`;
+            return;
+        }
+
+        body.innerHTML = data.map((record, index) => `
+            <tr>
+                <td>
+                    <div style="font-weight:700;">${record.pet}</div>
+                    <div style="font-size:11px; color:var(--text-muted);">${record.owner}</div>
+                </td>
+                <td>
+                    <span style="font-size:10px; color:${record.type === 'Appointment' ? 'var(--primary)' : '#8b5cf6'}; font-weight:800; padding: 3px 8px; background: ${record.type === 'Appointment' ? '#e0f2fe' : '#f3e8ff'}; border-radius: 6px;">
+                        ${record.type}
+                    </span>
+                </td>
+                <td>${record.service}</td>
+                <td>${record.owner}</td>
+                <td>${record.date}</td>
+                <td>${record.completedDate || record.date}</td>
+                <td>
+                    <span class="status-badge" style="background:#dcfce7; color:#16a34a;">
+                        ${record.status}
+                    </span>
+                </td>
+                <td>
+                    <div class="record-actions">
+                        <button class="btn btn-view" onclick="viewDetails(${completedRecords.indexOf(record)})">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn btn-delete" onclick="confirmDelete(${completedRecords.indexOf(record)})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
     }
 
     function resetFilters() {
         document.getElementById('searchInput').value = "";
         document.getElementById('typeFilter').value = "";
         document.getElementById('dateFilter').value = "";
-        renderTable(clinicalDatabase);
+        document.getElementById('statusFilter').value = "";
+        renderTable();
+    }
+
+    function viewDetails(index) {
+        currentViewingIndex = index;
+        const record = completedRecords[index];
+        
+        document.getElementById('v-pet').textContent = record.pet;
+        document.getElementById('v-owner').textContent = record.owner;
+        document.getElementById('v-type').textContent = record.type;
+        document.getElementById('v-service').textContent = record.service;
+        document.getElementById('v-date').textContent = record.date;
+        document.getElementById('v-completed-date').textContent = record.completedDate || record.date;
+        document.getElementById('v-completed-by').textContent = record.completedBy || 'System';
+        document.getElementById('v-notes').textContent = record.notes || 'No clinical notes available.';
+        
+        document.getElementById('detailsModal').classList.add('active');
+    }
+
+    function confirmDelete(index) {
+        const record = completedRecords[index];
+        
+        if (confirm(`Are you sure you want to delete the medical record for "${record.pet}"? This action cannot be undone.`)) {
+            deleteRecord(index);
+        }
+    }
+
+    function deleteRecord() {
+        if (currentViewingIndex === -1) return;
+        
+        const record = completedRecords[currentViewingIndex];
+        
+        // Remove from completed records storage
+        const storedRecords = JSON.parse(localStorage.getItem('vetify_completed_records') || '[]');
+        const updatedRecords = storedRecords.filter(r => 
+            !(r.id === record.id && r.date === record.date)
+        );
+        localStorage.setItem('vetify_completed_records', JSON.stringify(updatedRecords));
+        
+        // Update appointment/walk-in status if it exists in original data
+        if (record.type === 'Appointment') {
+            const appointments = JSON.parse(localStorage.getItem('vetify_appointments') || '[]');
+            const appointmentIndex = appointments.findIndex(a => a.id === record.id);
+            if (appointmentIndex !== -1) {
+                appointments[appointmentIndex].status = 'Cancelled';
+                localStorage.setItem('vetify_appointments', JSON.stringify(appointments));
+            }
+        } else if (record.type === 'Walk-in') {
+            const walkins = JSON.parse(localStorage.getItem('walkinQueue') || '[]');
+            const walkinIndex = walkins.findIndex(w => w.id === record.id);
+            if (walkinIndex !== -1) {
+                walkins[walkinIndex].status = 'Cancelled';
+                localStorage.setItem('walkinQueue', JSON.stringify(walkins));
+            }
+        }
+        
+        // Add audit log
+        addAuditLog('RECORD_DELETED', `Deleted medical record for ${record.pet} (${record.owner})`);
+        
+        // Show success message
+        alert('Medical record deleted successfully.');
+        
+        // Refresh data
+        loadCompletedRecords();
+        closeDetailsModal();
     }
 
     function downloadCSV() {
-        if(clinicalDatabase.length === 0) return alert("No data to export");
-        let csv = "Pet,Category,Service,Owner,Date,Status\n";
-        clinicalDatabase.forEach(row => {
-            csv += `${row.pet},${row.type},${row.service},${row.owner},${row.date},${row.status}\n`;
+        if(completedRecords.length === 0) {
+            alert("No completed records to export.");
+            return;
+        }
+        
+        let csv = "Pet Name,Visit Type,Service,Owner,Visit Date,Completed Date,Status,Clinical Notes\n";
+        
+        completedRecords.forEach(record => {
+            const notes = (record.notes || '').replace(/"/g, '""').replace(/\n/g, ' ');
+            csv += `"${record.pet}","${record.type}","${record.service}","${record.owner}","${record.date}","${record.completedDate || record.date}","${record.status}","${notes}"\n`;
         });
-        const blob = new Blob([csv], { type: 'text/csv' });
+        
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `Medical_Records_${new Date().toISOString().split('T')[0]}.csv`;
+        a.download = `Vetify_Medical_Records_${new Date().toISOString().split('T')[0]}.csv`;
+        document.body.appendChild(a);
         a.click();
-        addAuditLog("EXPORT", "Exported medical records to CSV");
+        document.body.removeChild(a);
+        
+        addAuditLog('EXPORT', 'Exported all completed medical records to CSV');
     }
 
     function addAuditLog(action, detail) {
         const logs = JSON.parse(localStorage.getItem('vetify_logs') || '[]');
-        logs.unshift({ time: new Date().toLocaleString(), action, detail });
-        localStorage.setItem('vetify_logs', JSON.stringify(logs.slice(0, 50)));
+        logs.unshift({ 
+            time: new Date().toLocaleString(), 
+            action, 
+            detail,
+            user: document.getElementById('topbar-name').innerText
+        });
+        localStorage.setItem('vetify_logs', JSON.stringify(logs.slice(0, 100)));
         renderAuditLogs();
     }
 
     function renderAuditLogs() {
         const logs = JSON.parse(localStorage.getItem('vetify_logs') || '[]');
-        document.getElementById('auditLogBody').innerHTML = logs.map(l => `
+        const tbody = document.getElementById('auditLogBody');
+        
+        tbody.innerHTML = logs.map(l => `
             <tr style="border-bottom: 1px solid #eee;">
                 <td style="padding:8px;">${l.time}</td>
                 <td style="padding:8px;"><b>${l.action}</b></td>
                 <td style="padding:8px;">${l.detail}</td>
+                <td style="padding:8px; color:var(--text-muted);">${l.user || 'System'}</td>
             </tr>
-        `).join('') || '<tr><td colspan="3" style="padding:20px; text-align:center;">No logs.</td></tr>';
+        `).join('') || '<tr><td colspan="4" style="padding:20px; text-align:center;">No logs available.</td></tr>';
     }
 
     /* --- UI HELPERS --- */
-    function getStatusBg(s) { return s === 'Completed' ? '#dcfce7' : '#e0f2fe'; }
-    function getStatusColor(s) { return s === 'Completed' ? '#16a34a' : '#0369a1'; }
-    function toggleSettingsModal() { document.getElementById('settingsModal').classList.toggle('active'); }
-    function openAdminModal() { document.getElementById('adminEditModal').classList.add('active'); }
-    function closeAdminModal() { document.getElementById('adminEditModal').classList.remove('active'); }
-    function handleLogout() { if(confirm("Logout?")) window.location.href = "login.html"; }
+    function toggleSettingsModal() { 
+        document.getElementById('settingsModal').classList.toggle('active'); 
+    }
+    
+    function openAdminModal() { 
+        document.getElementById('input-admin-name').value = document.getElementById('topbar-name').innerText;
+        document.getElementById('input-admin-role').value = document.getElementById('topbar-role').innerText;
+        document.getElementById('adminEditModal').classList.add('active'); 
+    }
+    
+    function closeAdminModal() { 
+        document.getElementById('adminEditModal').classList.remove('active'); 
+    }
+    
+    function handleLogout() { 
+        if(confirm("Are you sure you want to logout?")) {
+            window.location.href = "login.html"; 
+        }
+    }
 
     function loadAdminProfile() {
         const name = localStorage.getItem('vetify_admin_name') || "Administrator";
@@ -406,24 +791,25 @@
     }
 
     function saveAdminProfile() {
-        localStorage.setItem('vetify_admin_name', document.getElementById('input-admin-name').value);
-        localStorage.setItem('vetify_admin_role', document.getElementById('input-admin-role').value);
+        const newName = document.getElementById('input-admin-name').value.trim();
+        const newRole = document.getElementById('input-admin-role').value.trim();
+        
+        if (!newName) {
+            alert("Please enter a valid name.");
+            return;
+        }
+        
+        localStorage.setItem('vetify_admin_name', newName);
+        localStorage.setItem('vetify_admin_role', newRole);
         loadAdminProfile();
         closeAdminModal();
-        addAuditLog("PROFILE", "Updated administrator profile");
+        addAuditLog("PROFILE_UPDATE", "Updated administrator profile information");
     }
 
-    function viewDetails(index) {
-        const r = clinicalDatabase[index];
-        document.getElementById('v-pet').innerText = r.pet;
-        document.getElementById('v-owner').innerText = r.owner;
-        document.getElementById('v-service').innerText = r.service;
-        document.getElementById('v-date').innerText = r.date;
-        document.getElementById('v-notes').innerText = r.notes;
-        document.getElementById('detailsModal').classList.add('active');
+    function closeDetailsModal() { 
+        document.getElementById('detailsModal').classList.remove('active');
+        currentViewingIndex = -1;
     }
-    
-    function closeDetailsModal() { document.getElementById('detailsModal').classList.remove('active'); }
 </script>
 </body>
 </html>

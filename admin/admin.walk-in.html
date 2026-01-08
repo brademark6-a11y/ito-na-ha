@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
         :root {
-             --primary: #0ea5e9;
+            --primary: #0ea5e9;
             --brand-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
             --sidebar-hover: rgba(255, 255, 255, 0.15);
             --bg-body: #f1f5f9;
@@ -19,89 +19,83 @@
             --topbar-height: 70px;
             --success: #22c55e;
             --nav-hover-bg: rgba(255, 255, 255, 0.15);
+            --warning: #f59e0b;
+            --info: #3b82f6;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: "Plus Jakarta Sans", sans-serif; background-color: var(--bg-body); color: var(--text-main); display: flex; }
 
-       
         .logo-box { display: block; padding: 50 50px 50px; text-align: center; }
         .logo-box img { max-width: 200px; height: auto; filter: brightness(0) invert(1); }
         
- /* --- FIXED & STEADY SIDEBAR --- */
-.sidebar { 
-    width: var(--sidebar-width); 
-    background: var(--brand-gradient); 
-    height: 100vh; 
-    position: fixed; 
-    left: 0; 
-    top: 0; 
-    padding: 30px 20px; 
-    z-index: 1000; 
-}
+        /* --- FIXED & STEADY SIDEBAR --- */
+        .sidebar { 
+            width: var(--sidebar-width); 
+            background: var(--brand-gradient); 
+            height: 100vh; 
+            position: fixed; 
+            left: 0; 
+            top: 0; 
+            padding: 30px 20px; 
+            z-index: 1000; 
+        }
 
-/* Isang beses lang dapat ang definition nito */
-.nav-label {
-    font-size: 11px;
-    font-weight: 800;
-    color: rgba(255, 255, 255, 0.6);
-    text-transform: uppercase;
-    margin: 25px 0 10px 10px; /* Inayos ang margin para pantay sa icons */
-    letter-spacing: 1px;
-}
+        .nav-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            margin: 25px 0 10px 10px;
+            letter-spacing: 1px;
+        }
 
-.sidebar-nav a { 
-    display: flex; 
-    align-items: center; 
-    gap: 14px; 
-    padding: 12px 16px; 
-    color: rgba(255, 255, 255, 0.9); 
-    text-decoration: none; 
-    border-radius: 12px; 
-    font-weight: 600; 
-    font-size: 14px; 
-    margin-bottom: 5px; 
-    
-    /* FIX: Transition background/color lang, wag 'all' */
-    transition: background 0.2s ease, color 0.2s ease;
-    
-    /* FIX: Space reservation */
-    border: 1px solid transparent; 
-    box-sizing: border-box; 
-}
+        .sidebar-nav a { 
+            display: flex; 
+            align-items: center; 
+            gap: 14px; 
+            padding: 12px 16px; 
+            color: rgba(255, 255, 255, 0.9); 
+            text-decoration: none; 
+            border-radius: 12px; 
+            font-weight: 600; 
+            font-size: 14px; 
+            margin-bottom: 5px; 
+            transition: background 0.2s ease, color 0.2s ease;
+            border: 1px solid transparent; 
+            box-sizing: border-box; 
+        }
 
-.sidebar-nav a i {
-    width: 20px;
-    text-align: center;
-    font-size: 16px;
-    flex-shrink: 0; /* Para hindi mapitpit ang icon */
-}
+        .sidebar-nav a i {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
 
-/* --- NO-DANCE HOVER & ACTIVE STATE --- */
-.sidebar-nav a:hover, 
-.sidebar-nav a.active {
-    background: var(--nav-hover-bg);
-    color: white;
-    
-    /* FIX: Pampakapal na hindi "nanunulak" ng text */
-    text-shadow: 0.5px 0 0 white; 
-    
-    /* Border na sakto sa ni-reserve na transparent space */
-    border: 1px solid rgba(255, 255, 255, 0.25);
-}
+        .sidebar-nav a:hover, 
+        .sidebar-nav a.active {
+            background: var(--nav-hover-bg);
+            color: white;
+            text-shadow: 0.5px 0 0 white; 
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
 
-/* Logout Special Color */
-.sidebar-nav a[onclick*="handleLogout"]:hover {
-    background: rgba(255, 71, 71, 0.2);
-    color: #ffc9c9;
-    border-color: rgba(255, 71, 71, 0.3);
-    text-shadow: 0.5px 0 0 #ffc9c9;
-}
-        .nav-label { font-size: 11px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); font-weight: 800; margin: 20px 0 10px 10px; }
-        /* --- MAIN --- */
-        .main-container { margin-left: var(--sidebar-width); width: 100%; min-height: 100vh; }
+        .sidebar-nav a[onclick*="handleLogout"]:hover {
+            background: rgba(255, 71, 71, 0.2);
+            color: #ffc9c9;
+            border-color: rgba(255, 71, 71, 0.3);
+            text-shadow: 0.5px 0 0 #ffc9c9;
+        }
         
-        /* FIXED TOPBAR */
+        /* --- MAIN LAYOUT --- */
+        .main-container { 
+            margin-left: var(--sidebar-width); 
+            width: 100%; 
+            min-height: 100vh; 
+        }
+        
+         /* FIXED TOPBAR */
         .topbar { 
             height: 75px; 
             background: var(--white); 
@@ -115,75 +109,536 @@
             z-index: 999;
         }
 
-        .content-wrapper { padding: 40px; animation: fadeInUp 0.5s ease forwards; }
+        .content-wrapper { 
+            padding: 40px; 
+            animation: fadeInUp 0.5s ease forwards; 
+        }
 
-        /* Queue Cards */
-        .queue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 30px; }
+        /* --- STATS CONTAINER --- */
+        .stats-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .stat-info h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+        
+        .stat-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- FILTER SYSTEM --- */
+        .filter-container {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 25px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: end;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .filter-group { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+        }
+        
+        .filter-group label { 
+            font-size: 11px; 
+            font-weight: 800; 
+            color: var(--text-muted); 
+            text-transform: uppercase; 
+        }
+
+        /* --- QUEUE CARDS --- */
+        .queue-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
+            gap: 25px; 
+            margin-top: 30px; 
+        }
+        
         .queue-card { 
-            background: white; border-radius: 20px; padding: 24px; 
-            border: 1px solid #e2e8f0; position: relative; 
-            transition: transform 0.2s;
+            background: white; 
+            border-radius: 20px; 
+            padding: 24px; 
+            border: 1px solid #e2e8f0; 
+            position: relative; 
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
-        .queue-card:hover { transform: translateY(-5px); }
+        
+        .queue-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+        
         .ticket-no { 
-            position: absolute; top: 20px; right: 24px; font-weight: 800; 
-            color: var(--secondary-blue); font-size: 18px; 
-            background: #f0f9ff; padding: 5px 12px; border-radius: 10px; 
+            position: absolute; 
+            top: 20px; 
+            right: 24px; 
+            font-weight: 800; 
+            color: var(--primary); 
+            font-size: 18px; 
+            background: #f0f9ff; 
+            padding: 8px 16px; 
+            border-radius: 12px; 
+            border: 2px solid #e0f2fe;
         }
 
-        /* Forms & Buttons */
+        /* --- BUTTONS --- */
+        .btn { 
+            padding: 10px 20px; 
+            border-radius: 10px; 
+            border: none; 
+            font-weight: 700; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            transition: all 0.3s ease; 
+            font-size: 13px; 
+            font-family: inherit;
+        }
+        
         .btn-primary { 
-            background: var(--brand-gradient); color: white; border: none; 
-            padding: 12px 24px; border-radius: 12px; font-weight: 700; 
-            cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.3s; 
+            background: var(--brand-gradient); 
+            color: white; 
         }
-        .btn-primary:hover { transform: scale(1.05); box-shadow: var(--glow-light-blue); }
-
-        input, select, textarea {
-            width: 100%; padding: 12px 15px; border-radius: 12px;
-            border: 1.5px solid var(--accent-blue); background: var(--white);
-            color: var(--text-main); font-family: inherit; transition: all 0.3s ease;
+        
+        .btn-primary:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 15px rgba(56, 189, 248, 0.3);
         }
-        input:focus { outline: none; border-color: var(--secondary-blue); box-shadow: 0 0 0 4px rgba(125, 211, 252, 0.3); }
+        
+        .btn-success { 
+            background: var(--success); 
+            color: white; 
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(34, 197, 94, 0.3);
+        }
+        
+        .btn-danger { 
+            background: var(--danger); 
+            color: white; 
+        }
+        
+        .btn-warning { 
+            background: var(--warning); 
+            color: white; 
+        }
+        
+        .btn-info { 
+            background: var(--info); 
+            color: white; 
+        }
+        
+        .btn-outline { 
+            background: transparent; 
+            color: var(--primary); 
+            border: 2px solid var(--primary); 
+        }
+        
+        .btn-outline:hover { 
+            background: var(--primary); 
+            color: white; 
+        }
 
-        /* Modals */
+        .btn-action {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 12px;
+            border: none;
+        }
+
+        /* --- STATUS BADGES --- */
+        .status-badge { 
+            padding: 6px 12px; 
+            border-radius: 8px; 
+            font-size: 11px; 
+            font-weight: 700; 
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-waiting { 
+            background: #fef3c7; 
+            color: #92400e; 
+        }
+        
+        .status-admitted { 
+            background: #dcfce7; 
+            color: #166534; 
+        }
+        
+        .status-completed { 
+            background: #e0f2fe; 
+            color: #0369a1; 
+        }
+        
+        .status-cancelled { 
+            background: #fee2e2; 
+            color: #991b1b; 
+        }
+
+        /* --- MODALS & OVERLAYS --- */
         .modal-overlay { 
-            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); 
-            display: none; align-items: center; justify-content: center; 
-            z-index: 2000; backdrop-filter: blur(4px); 
+            position: fixed; 
+            inset: 0; 
+            background: rgba(15, 23, 42, 0.6); 
+            display: none; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 2000; 
+            backdrop-filter: blur(8px); 
         }
+        
+        .modal-overlay.active { 
+            display: flex; 
+        }
+        
         .modal-content { 
-            background: white; padding: 35px; border-radius: 24px; 
-            width: 500px; max-height: 90vh; overflow-y: auto; 
-            transform: scale(0.9); opacity: 0; transition: 0.3s ease; 
+            background: white; 
+            padding: 30px; 
+            border-radius: 24px; 
+            width: 95%; 
+            max-width: 500px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); 
+            animation: modalSlideIn 0.3s ease;
         }
-        .modal-overlay.active { display: flex; }
-        .modal-overlay.active .modal-content { transform: scale(1); opacity: 1; }
-        .modal-label { display: block; font-size: 11px; font-weight: 800; color: #94a3b8; margin-bottom: 8px; text-transform: uppercase; }
 
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        /* --- FORM ELEMENTS --- */
+        .styled-input { 
+            width: 100%; 
+            padding: 12px 15px; 
+            border-radius: 12px; 
+            border: 1.5px solid #e2e8f0; 
+            background: var(--white); 
+            color: var(--text-main); 
+            font-family: inherit; 
+            outline: none; 
+            transition: border-color 0.3s ease;
+        }
+        
+        .styled-input:focus { 
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+        
+        .styled-select { 
+            width: 100%; 
+            padding: 12px 15px; 
+            border-radius: 12px; 
+            border: 1.5px solid #e2e8f0; 
+            background: var(--white); 
+            color: var(--text-main); 
+            font-family: inherit; 
+            outline: none; 
+            cursor: pointer;
+        }
+
+        .modal-label { 
+            display: block; 
+            font-size: 11px; 
+            font-weight: 800; 
+            color: var(--text-muted); 
+            margin-bottom: 8px; 
+            text-transform: uppercase; 
+        }
+
+        /* --- DETAIL ROWS --- */
+        .detail-row { 
+            display: flex; 
+            justify-content: space-between; 
+            padding: 12px 0; 
+            border-bottom: 1px dashed #e2e8f0; 
+        }
+        
+        .detail-label { 
+            font-weight: 800; 
+            font-size: 12px; 
+            color: var(--text-muted); 
+            text-transform: uppercase; 
+        }
+        
+        .detail-value { 
+            font-weight: 600; 
+            color: var(--text-main); 
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp { 
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            } 
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            } 
+        }
+        
+        @keyframes modalSlideIn { 
+            from { 
+                opacity: 0; 
+                transform: translateY(-20px); 
+            } 
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            } 
+        }
+
+        /* --- SERVICE ITEMS --- */
+        .service-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 10px; 
+            font-size: 13px; 
+            padding: 12px; 
+            background: #f8fafc; 
+            border-radius: 10px; 
+            border: 1px solid #edf2f7; 
+            transition: all 0.3s ease;
+        }
+        
+        .service-item:hover { 
+            background: #f1f5f9; 
+            border-color: #e2e8f0;
+        }
+        
+        .trash-icon { 
+            color: #ef4444; 
+            cursor: pointer; 
+            align-self: center; 
+            transition: 0.2s; 
+            padding: 5px;
+            border-radius: 4px;
+        }
+        
+        .trash-icon:hover { 
+            background: #fee2e2; 
+            transform: scale(1.1); 
+        }
+
+        /* --- TAB CONTAINER --- */
+        .tab-container {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 5px;
+            border-radius: 12px;
+            width: fit-content;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        
+        .tab.active {
+            background: var(--brand-gradient);
+            color: white;
+        }
+        
+        .tab:hover:not(.active) {
+            background: #f1f5f9;
+        }
+
+        /* --- EMPTY STATE --- */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 40px;
+            background: white;
+            border-radius: 20px;
+            border: 2px dashed #cbd5e1;
+        }
+        
+        .empty-state i {
+            font-size: 48px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: var(--text-muted);
+            font-size: 14px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1024px) {
+            .filter-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stats-container {
+                flex-wrap: wrap;
+            }
+            
+            .stat-card {
+                min-width: calc(50% - 8px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 10px;
+            }
+            
+            .sidebar .nav-label,
+            .sidebar .sidebar-nav a span {
+                display: none;
+            }
+            
+            .main-container {
+                margin-left: 70px;
+            }
+            
+            .filter-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-card {
+                min-width: 100%;
+            }
+            
+            .queue-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- TIME DISPLAY --- */
+        .time-display {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--warning);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* --- ACTION BUTTONS CONTAINER --- */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* --- PET AVATAR --- */
+        .pet-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        /* --- SERVICE TAG --- */
+        .service-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #f0f9ff;
+            color: var(--primary);
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            margin: 5px 0;
+        }
     </style>
 </head>
 <body>
-
      <aside class="sidebar">
-        <a href="#" class="logo-box"><img src="https://api.builder.io/api/v1/image/assets/TEMP/601e7ce376ebc12baea701438bda54aa021f45c3" alt="Logo"></a>
-       <nav class="sidebar-nav">
-    <p class="nav-label">Main Menu</p>
-    <a href="admin.dasboard.html"><i class="fas fa-th-large"></i> Dashboard</a>
-    <a href="admin.appointment.html"><i class="fas fa-calendar-alt"></i> Appointments</a>
-    <a href="admin.patient.html"><i class="fas fa-folder-open"></i> Patient Records</a>
+    <a href="#" class="logo-box"><img src="https://api.builder.io/api/v1/image/assets/TEMP/601e7ce376ebc12baea701438bda54aa021f45c3" alt="Logo"></a>
+    <nav class="sidebar-nav">
+     <p class="nav-label">Main Menu</p>
+     <a href="admin.dasboard.html" class="active"><i class="fas fa-th-large"></i> Dashboard</a>
+     <a href="admin.appointment.html"><i class="fas fa-calendar-alt"></i> Appointments</a>
+     <a href="admin.patient.html"><i class="fas fa-folder-open"></i> Patient Records</a>
     
-    <p class="nav-label">Management</p>
-    <a href="admin.doctor.html"><i class="fas fa-user-md"></i> Doctors</a>
-    <a href="admin.consultant.html"><i class="fas fa-comment-medical"></i> Consultations</a>
-    <a href="admin.walk-in.html"><i class="fas fa-walking"></i> Walk-ins</a>
-    <a href="admin.DataDeletion.html"><i class="fas fa-user-shield"></i> Privacy Requests</a>
+     <p class="nav-label">Management</p>
+     <a href="admin.doctor.html"><i class="fas fa-user-md"></i> Doctors</a>
+     <a href="admin.consultant.html"><i class="fas fa-comment-medical"></i> Consultations</a>
+     <a href="admin.walk-in.html"><i class="fas fa-walking"></i> Walk-ins</a>
+     <a href="admin.DataDeletion.html"><i class="fas fa-user-shield"></i> Privacy Requests</a>
     
-    <p class="nav-label" style="margin-top: 25px;">Account</p>
-    <a href="javascript:void(0)" onclick="toggleSettingsModal()"><i class="fas fa-cog"></i> Settings & Logs</a>
-    <a href="javascript:void(0)" onclick="handleLogout()" style="color: #ffc9c9;"><i class="fas fa-sign-out-alt"></i> Logout</a>
-</nav>
+     <p class="nav-label" style="margin-top: 25px;">Account</p>
+     <a href="javascript:void(0)" onclick="toggleSettingsModal()"><i class="fas fa-cog"></i> Settings & Logs</a>
+     <a href="javascript:void(0)" onclick="handleLogout()" style="color: #ffc9c9;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+   </nav>
     </aside>
 
     <div class="main-container">
@@ -206,57 +661,299 @@
             </div>
         </header>
 
-        <div class="modal-overlay" id="adminEditModal">
-            <div class="modal-content" style="max-width: 450px;">
-                <h3 style="margin-bottom: 20px;"><i class="fas fa-user-cog"></i> Edit Admin Profile</h3>
-                <label class="modal-label">Full Name</label>
-                <input type="text" id="input-admin-name" class="styled-input" style="margin-bottom: 15px;">
-                <label class="modal-label">Role / Position</label>
-                <input type="text" id="input-admin-role" class="styled-input" style="margin-bottom: 20px;">
+        <main class="content-wrapper">
+            <div style="margin-bottom: 25px; display: flex; justify-content: space-between; align-items: flex-end;">
+                <div>
+                    <h1 style="font-size: 24px; font-weight: 800;">Walk-in Queue Management</h1>
+                    <p style="color: var(--text-muted); font-size: 14px;">Register and manage walk-in patients in real-time.</p>
+                </div>
+                <button class="btn btn-primary" onclick="toggleWalkInModal()">
+                    <i class="fas fa-plus"></i> New Patient
+                </button>
+            </div>
 
-                <div style="background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
-                    <p style="font-size: 11px; font-weight: 800; color: #64748b; margin-bottom: 8px;">CLINIC MANAGEMENT</p>
-                    <button onclick="openServiceModalFromProfile()" style="width: 100%; padding: 12px; background: #0ea5e9; color: white; border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">
-                        <i class="fas fa-concierge-bell"></i> Manage Services
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--primary);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalWalkins">0</h3>
+                        <p>Total Today</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--warning);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="waitingWalkins">0</h3>
+                        <p>Waiting</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--success);">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="admittedWalkins">0</h3>
+                        <p>Admitted</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: var(--info);">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="completedWalkins">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-container">
+                <div class="tab active" onclick="filterByStatus('all')" id="tab-all">
+                    <i class="fas fa-list"></i> All Patients
+                </div>
+                <div class="tab" onclick="filterByStatus('waiting')" id="tab-waiting">
+                    <i class="fas fa-clock"></i> Waiting
+                </div>
+                <div class="tab" onclick="filterByStatus('admitted')" id="tab-admitted">
+                    <i class="fas fa-user-check"></i> Admitted
+                </div>
+                <div class="tab" onclick="filterByStatus('completed')" id="tab-completed">
+                    <i class="fas fa-check-circle"></i> Completed
+                </div>
+            </div>
+
+            <section class="filter-container">
+                <div class="filter-group">
+                    <label>Search Patients</label>
+                    <input type="text" id="searchInput" onkeyup="searchPatients()" placeholder="Pet name, owner, or ticket..." class="styled-input">
+                </div>
+                <div class="filter-group">
+                    <label>Service Type</label>
+                    <select id="serviceFilter" onchange="filterPatients()" class="styled-select">
+                        <option value="">All Services</option>
+                        <option value="Check-up">Check-up</option>
+                        <option value="Vaccination">Vaccination</option>
+                        <option value="Emergency">Emergency</option>
+                        <option value="Grooming">Grooming</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Species</label>
+                    <select id="speciesFilter" onchange="filterPatients()" class="styled-select">
+                        <option value="">All Species</option>
+                        <option value="Dog">Dog</option>
+                        <option value="Cat">Cat</option>
+                        <option value="Bird">Bird</option>
+                        <option value="Exotic">Exotic</option>
+                    </select>
+                </div>
+                <button class="btn" style="background: #f1f5f9;" onclick="resetFilters()"><i class="fas fa-sync-alt"></i></button>
+            </section>
+
+            <div class="queue-grid" id="queueGrid"></div>
+        </main>
+    </div>
+
+    <!-- Walk-in Registration Modal -->
+    <div class="modal-overlay" id="walkinModal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h2 style="font-size: 22px; font-weight: 800; color: var(--primary);">
+                    <i class="fas fa-user-plus"></i> New Patient Registration
+                </h2>
+                <button onclick="toggleWalkInModal()" style="background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="regForm" onsubmit="event.preventDefault(); submitWalkIn();" style="text-align: left;">
+                <div class="filter-group">
+                    <label>Pet Name</label>
+                    <input type="text" id="regPetName" placeholder="e.g. Bruno" required class="styled-input" style="margin-bottom: 15px;">
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <div class="filter-group">
+                        <label>Species</label>
+                        <select id="regSpecies" class="styled-select">
+                            <option value="Dog">Dog</option>
+                            <option value="Cat">Cat</option>
+                            <option value="Bird">Bird</option>
+                            <option value="Exotic">Exotic</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Service Needed</label>
+                        <select id="regService" class="styled-select"></select>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Owner's Full Name</label>
+                    <input type="text" id="regOwnerName" placeholder="Enter owner's name" required class="styled-input" style="margin-bottom: 15px;">
+                </div>
+                
+                <div class="filter-group">
+                    <label>Contact Number (Optional)</label>
+                    <input type="tel" id="regPhone" placeholder="Enter contact number" class="styled-input" style="margin-bottom: 20px;">
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" class="btn btn-outline" onclick="toggleWalkInModal()" style="flex: 1;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 2; justify-content: center;">
+                        <i class="fas fa-user-plus"></i> Register Patient
                     </button>
                 </div>
+            </form>
+        </div>
+    </div>
 
-                <div style="display: flex; gap: 10px;">
-                    <button onclick="saveAdminProfile()" class="btn-primary" style="flex: 2; justify-content: center;">Save Changes</button>
-                    <button onclick="closeAdminModal()" style="flex: 1; padding: 12px; background: #f1f5f9; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">Cancel</button>
+    <!-- Patient Details Modal -->
+    <div class="modal-overlay" id="patientDetailsModal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h2 style="font-size: 22px; font-weight: 800; color: var(--primary);">
+                    <i class="fas fa-user-injured"></i> Patient Details
+                </h2>
+                <button onclick="closePatientDetails()" style="background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div style="background: #f8fafc; padding: 20px; border-radius: 15px; border: 1px solid #e2e8f0; margin-bottom: 20px;">
+                <div class="detail-row">
+                    <span class="detail-label">Ticket Number</span>
+                    <span class="detail-value" id="detail-ticket">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Pet Name</span>
+                    <span class="detail-value" id="detail-pet">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Species</span>
+                    <span class="detail-value" id="detail-species">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Owner Name</span>
+                    <span class="detail-value" id="detail-owner">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Service</span>
+                    <span class="detail-value" id="detail-service">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Arrival Time</span>
+                    <span class="detail-value" id="detail-time">-</span>
+                </div>
+                <div class="detail-row" style="border-bottom: none;">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value" id="detail-status">-</span>
                 </div>
             </div>
+            
+            <div id="actionButtons" style="display: flex; gap: 10px;">
+                <!-- Buttons will be dynamically added based on status -->
+            </div>
         </div>
+    </div>
 
-        <div class="modal-overlay" id="serviceModal">
-            <div class="modal-content" style="max-width: 450px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                    <h3><i class="fas fa-concierge-bell"></i> Clinic Services</h3>
-                    <i class="fas fa-times" onclick="toggleServiceModal()" style="cursor: pointer; color: #64748b;"></i>
-                </div>
-                <label class="modal-label">Service Name</label>
+    <!-- Admin Profile Modal -->
+    <div class="modal-overlay" id="adminEditModal">
+        <div class="modal-content" style="max-width: 450px;">
+            <h3 style="margin-bottom: 20px; color: var(--primary);">
+                <i class="fas fa-user-cog"></i> Edit Admin Profile
+            </h3>
+            
+            <div class="filter-group">
+                <label>Full Name</label>
+                <input type="text" id="input-admin-name" class="styled-input" style="margin-bottom: 15px;">
+            </div>
+            
+            <div class="filter-group">
+                <label>Role / Position</label>
+                <input type="text" id="input-admin-role" class="styled-input" style="margin-bottom: 20px;">
+            </div>
+
+            <div style="background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #e2e8f0;">
+                <p style="font-size: 11px; font-weight: 800; color: #64748b; margin-bottom: 8px;">CLINIC MANAGEMENT</p>
+                <button class="btn btn-primary" onclick="openServiceModalFromProfile()" style="width: 100%; justify-content: center;">
+                    <i class="fas fa-concierge-bell"></i> Manage Services
+                </button>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button class="btn btn-primary" onclick="saveAdminProfile()" style="flex: 2; justify-content: center;">Save Changes</button>
+                <button class="btn btn-outline" onclick="closeAdminModal()" style="flex: 1;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Modal -->
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal-content" style="max-width: 450px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="color: var(--primary);">
+                    <i class="fas fa-concierge-bell"></i> Clinic Services
+                </h3>
+                <button onclick="toggleServiceModal()" style="background: none; border: none; font-size: 20px; color: var(--text-muted); cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="filter-group">
+                <label>Service Name</label>
                 <input type="text" id="newServiceName" placeholder="e.g., Dental Cleaning" class="styled-input" style="margin-bottom: 15px;">
-                <label class="modal-label">Description</label>
-                <textarea id="newServiceDesc" placeholder="Describe this service..." class="styled-input" style="height: 80px; resize: none; margin-bottom: 15px;"></textarea>
-                <button class="btn-primary" onclick="addNewService()" style="width: 100%; justify-content: center; background: #22c55e; border:none;">+ Add Service</button>
-                <div id="serviceListContainer" style="max-height: 200px; overflow-y: auto; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"></div>
-                <button onclick="toggleServiceModal()" style="width: 100%; margin-top: 15px; padding: 12px; background: #f1f5f9; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;">Close</button>
             </div>
+            
+            <div class="filter-group">
+                <label>Description</label>
+                <textarea id="newServiceDesc" placeholder="Describe this service..." class="styled-input" style="height: 80px; resize: none; margin-bottom: 15px;"></textarea>
+            </div>
+            
+            <button class="btn btn-success" onclick="addNewService()" style="width: 100%; justify-content: center;">
+                <i class="fas fa-plus"></i> Add Service
+            </button>
+            
+            <div id="serviceListContainer" style="max-height: 200px; overflow-y: auto; margin-top: 15px; border-top: 1px solid #eee; padding-top: 10px;"></div>
+            
+            <button class="btn btn-outline" onclick="toggleServiceModal()" style="width: 100%; margin-top: 15px;">
+                Close
+            </button>
         </div>
+    </div>
 
-        <div class="modal-overlay" id="settingsModal">
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
         <div class="modal-content">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-                <h3 style="font-weight:800; color:#1e293b;"><i class="fas fa-shield-alt" style="color:#0ea5e9;"></i> System Privacy & Security</h3>
-                <button onclick="toggleSettingsModal()" style="border:none; background:none; font-size:24px; cursor:pointer;">&times;</button>
+                <h3 style="font-weight:800; color:var(--primary);">
+                    <i class="fas fa-shield-alt"></i> System Privacy & Security
+                </h3>
+                <button onclick="toggleSettingsModal()" style="background:none; border:none; font-size:24px; color:var(--text-muted); cursor:pointer;">
+                    &times;
+                </button>
             </div>
 
             <section style="margin-bottom: 20px;">
-                <h4 style="font-size: 14px; margin-bottom: 10px;">System Audit Logs</h4>
-                <div style="background:#f8fafc; border: 1px solid #e2e8f0; border-radius:12px; max-height: 200px; overflow-y: auto;">
+                <h4 style="font-size: 14px; margin-bottom: 10px; color: var(--text-muted);">
+                    <i class="fas fa-history"></i> System Audit Logs
+                </h4>
+                <div style="background:#f8fafc; border: 1px solid #e2e8f0; border-radius:12px; max-height: 300px; overflow-y: auto;">
                     <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
                         <thead style="background:#f1f5f9; position: sticky; top:0;">
-                            <tr><th style="padding:10px; text-align:left;">Time</th><th style="padding:10px; text-align:left;">Action</th><th style="padding:10px; text-align:left;">Details</th></tr>
+                            <tr>
+                                <th style="padding:12px; text-align:left;">Time</th>
+                                <th style="padding:12px; text-align:left;">Action</th>
+                                <th style="padding:12px; text-align:left;">Details</th>
+                                <th style="padding:12px; text-align:left;">User</th>
+                            </tr>
                         </thead>
                         <tbody id="auditLogBody"></tbody>
                     </table>
@@ -266,298 +963,564 @@
             <div style="background:#eff6ff; padding:15px; border-radius:15px; margin-bottom:15px;">
                 <h4 style="font-size:11px; color:#1d4ed8; margin-bottom:10px;">DATA RETENTION POLICY</h4>
                 <div style="display:flex; gap:10px;">
-                    <select id="retentionPeriod" style="flex:1; padding:10px; border-radius:8px; border:1px solid #bfdbfe;">
+                    <select id="retentionPeriod" class="styled-select" style="flex:1;">
                         <option value="365">1 Year (Default)</option>
                         <option value="180">6 Months</option>
                         <option value="90">90 Days</option>
                         <option value="0">Test Cleanup (All)</option>
                     </select>
-                    <button onclick="applyRetentionCleanup()" style="background:#2563eb; color:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; font-weight:700;">Apply</button>
+                    <button class="btn btn-primary" onclick="applyRetentionCleanup()" style="padding: 10px 15px;">Apply</button>
                 </div>
             </div>
 
             <div style="background:#fff1f2; padding:15px; border-radius:15px;">
-                <h4 style="font-size:11px; color:#e11d48; margin-bottom:10px;">SECURITY BREACH LOGS</h4>
+                <h4 style="font-size:11px; color:#e11d48; margin-bottom:10px;">
+                    <i class="fas fa-exclamation-triangle"></i> SECURITY BREACH LOGS
+                </h4>
                 <div id="breachLogs" style="background:white; height:80px; overflow-y:auto; padding:10px; font-size:11px; border-radius:8px; border:1px solid #fecdd3; font-family:monospace;"></div>
-                <button onclick="clearBreaches()" style="margin-top:10px; color:#e11d48; border:none; background:none; font-size:11px; font-weight:800; cursor:pointer;">CLEAR LOGS</button>
+                <button onclick="clearBreaches()" style="margin-top:10px; color:#e11d48; border:none; background:none; font-size:11px; font-weight:800; cursor:pointer;">
+                    CLEAR LOGS
+                </button>
             </div>
         </div>
     </div>
-      
-        <main class="content-wrapper">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
-                <div>
-                    <h1 style="font-weight: 800; color: var(--text-main); font-size: 28px;">Walk-in Patients</h1>
-                    <p style="color: var(--text-muted); font-size: 14px;">Manage and admit patients currently in the clinic.</p>
-                </div>
-                <button class="btn-primary" onclick="toggleWalkInModal()"><i class="fas fa-plus"></i> New Registration</button>
-            </div>
-            
-            <div class="queue-grid" id="queueGrid">
-                </div>
-        </main>
-    </div>
-
-    <div class="modal-overlay" id="walkinModal">
-        <div class="modal-content">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h2 style="font-size: 22px; font-weight: 800;">Patient Registration</h2>
-                <i class="fas fa-times" onclick="toggleWalkInModal()" style="cursor: pointer; color: var(--text-muted);"></i>
-            </div>
-            <form id="regForm" onsubmit="event.preventDefault(); submitWalkIn();" style="margin-top: 25px; text-align: left;">
-                <label class="modal-label">Pet Name</label>
-                <input type="text" id="regPetName" placeholder="e.g. Bruno" required style="margin-bottom: 15px;">
-                
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
-                    <div>
-                        <label class="modal-label">Species</label>
-                        <select id="regSpecies">
-                            <option>Dog</option><option>Cat</option><option>Bird</option><option>Exotic</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="modal-label">Service Needed</label>
-                        <select id="regService"></select>
-                    </div>
-                </div>
-
-                <label class="modal-label">Owner's Full Name</label>
-                <input type="text" id="regOwnerName" placeholder="Enter owner's name" required style="margin-bottom: 20px;">
-                
-                <div style="display: flex; gap: 10px;">
-                    <button type="button" style="background: #f1f5f9; flex: 1; padding: 12px; border:none; border-radius: 12px; font-weight: 700; cursor:pointer;" onclick="toggleWalkInModal()">Cancel</button>
-                    <button type="submit" class="btn-primary" style="flex: 2; justify-content: center;">Register Patient</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
 
 <script>
-   document.addEventListener('DOMContentLoaded', () => {
-            loadAdminProfile();
-            renderQueue();
-            updateServiceDropdown();
-        });
+    let currentWalkinFilter = 'all';
+    let currentViewingIndex = -1;
+    let walkins = [];
 
-
-        /* --- ADMIN PROFILE & SERVICES LOGIC --- */
-        function openAdminModal() {
-            document.getElementById('input-admin-name').value = localStorage.getItem('vetify_admin_name') || "Admin User";
-            document.getElementById('input-admin-role').value = localStorage.getItem('vetify_admin_role') || "Clinic Manager";
-            document.getElementById('adminEditModal').classList.add('active');
-        }
-
-        function closeAdminModal() { document.getElementById('adminEditModal').classList.remove('active'); }
-
-        function saveAdminProfile() {
-            const name = document.getElementById('input-admin-name').value;
-            const role = document.getElementById('input-admin-role').value;
-            if(!name) return alert("Name required");
-            localStorage.setItem('vetify_admin_name', name);
-            localStorage.setItem('vetify_admin_role', role);
-            addAuditLog("PROFILE_UPDATE", `Updated admin to ${name}`);
-            loadAdminProfile();
-            closeAdminModal();
-        }
-
-        function loadAdminProfile() {
-            const name = localStorage.getItem('vetify_admin_name') || "Admin User";
-            const role = localStorage.getItem('vetify_admin_role') || "Clinic Manager";
-            document.getElementById('welcome-name').innerText = name;
-            document.getElementById('topbar-name').innerText = name;
-            document.getElementById('topbar-role').innerText = role;
-            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
-            document.getElementById('topbar-initials').innerText = initials || "AD";
-        }
-
-        function openServiceModalFromProfile() { 
-            closeAdminModal(); 
-            setTimeout(() => toggleServiceModal(), 300); 
-        }
-
-        function toggleServiceModal() {
-            const modal = document.getElementById('serviceModal');
-            modal.classList.toggle('active');
-            if (modal.classList.contains('active')) renderServiceList();
-        }
-
-        function addNewService() {
-            const name = document.getElementById('newServiceName').value.trim();
-            const desc = document.getElementById('newServiceDesc').value.trim();
-            if (!name) return alert("Enter service name.");
-            let services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
-            services.push({ name, description: desc || "Professional care." });
-            localStorage.setItem('vetify_services_v2', JSON.stringify(services));
-            addAuditLog("SERVICE_ADDED", `New service: ${name}`);
-            document.getElementById('newServiceName').value = '';
-            document.getElementById('newServiceDesc').value = '';
-            renderServiceList();
-        }
-
-        function renderServiceList() {
-            const services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
-            const container = document.getElementById('serviceListContainer');
-            container.innerHTML = services.map(s => `
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; padding: 12px; background: #f8fafc; border-radius: 10px; border: 1px solid #eee;">
-                    <div><strong>${s.name}</strong></div>
-                    <i class="fas fa-trash" style="color:#ef4444; cursor:pointer;" onclick="deleteService('${s.name}')"></i>
-                </div>
-            `).join('') || '<p style="text-align:center; font-size:12px; color:#94a3b8; padding: 20px;">No services added.</p>';
-        }
-
-        function deleteService(name) {
-            let services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
-            localStorage.setItem('vetify_services_v2', JSON.stringify(services.filter(s => s.name !== name)));
-            addAuditLog("SERVICE_DELETED", `Removed service: ${name}`);
-            renderServiceList();
-        }
-
-        window.onload = () => { 
-            loadAdminProfile(); 
-            renderDoctors(); 
-        };
-/* --- LOGS LOGIC --- */
-function toggleSettingsModal() {
-    const modal = document.getElementById('settingsModal');
-    modal.classList.toggle('active');
-    if (modal.classList.contains('active')) {
-        loadAuditLogs();
-        displayBreaches();
-    }
-}
-
-function addAuditLog(action, details) {
-    let logs = JSON.parse(localStorage.getItem('vetify_audit_logs') || '[]');
-    logs.unshift({ timestamp: new Date().toLocaleString(), action: action, details: details });
-    localStorage.setItem('vetify_audit_logs', JSON.stringify(logs.slice(0, 50)));
-}
-
-function loadAuditLogs() {
-    const logBody = document.getElementById('auditLogBody');
-    const logs = JSON.parse(localStorage.getItem('vetify_audit_logs') || '[]');
-    logBody.innerHTML = logs.length ? logs.map(l => `
-        <tr>
-            <td style="padding:10px; border-bottom:1px solid #eee;">${l.timestamp}</td>
-            <td style="padding:10px; border-bottom:1px solid #eee;"><b>${l.action}</b></td>
-            <td style="padding:10px; border-bottom:1px solid #eee;">${l.details}</td>
-        </tr>`).join('') : '<tr><td colspan="3" style="text-align:center; padding:20px;">No logs found</td></tr>';
-}
-
-function applyRetentionCleanup() {
-    const days = parseInt(document.getElementById('retentionPeriod').value);
-    const now = new Date();
-    let appts = JSON.parse(localStorage.getItem('vetify_appointments') || '[]');
-    
-    const filtered = appts.filter(a => {
-        const d = new Date(a.date);
-        return isNaN(d) ? true : (now - d) / (1000 * 60 * 60 * 24) <= days;
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+        loadAdminProfile();
+        loadWalkins();
+        updateStatistics();
+        addAuditLog("SESSION", "Admin accessed Walk-in Management");
     });
 
-    const deleted = appts.length - filtered.length;
-    if (confirm(`Delete ${deleted} old records?`)) {
-        localStorage.setItem('vetify_appointments', JSON.stringify(filtered));
-        addAuditLog("DATA_CLEANUP", `Removed ${deleted} records (Policy: ${days} days)`);
-        alert("Cleanup complete.");
-        loadAllData();
-        loadAuditLogs();
+    // --- WALK-IN FUNCTIONS ---
+    function loadWalkins() {
+        walkins = JSON.parse(localStorage.getItem('walkinQueue')) || [];
+        updateStatistics();
+        filterPatients();
     }
-}
 
-/* --- BREACH LOGS --- */
-function displayBreaches() {
-    const box = document.getElementById('breachLogs');
-    const logs = JSON.parse(localStorage.getItem('vetify_breach_logs') || '[]');
-    box.innerHTML = logs.length ? logs.join('<br>') : 'No unauthorized access detected.';
-}
+    function updateStatistics() {
+        const today = new Date().toISOString().split('T')[0];
+        const todayWalkins = walkins.filter(w => w.date === today || !w.date);
+        const waiting = walkins.filter(w => w.status === 'WAITING' || w.status === 'Waiting');
+        const admitted = walkins.filter(w => w.status === 'ADMITTED' || w.status === 'Admitted');
+        const completed = walkins.filter(w => w.status === 'COMPLETED' || w.status === 'Completed');
+        
+        document.getElementById('totalWalkins').textContent = todayWalkins.length;
+        document.getElementById('waitingWalkins').textContent = waiting.length;
+        document.getElementById('admittedWalkins').textContent = admitted.length;
+        document.getElementById('completedWalkins').textContent = completed.length;
+    }
 
-function clearBreaches() {
-    localStorage.removeItem('vetify_breach_logs');
-    addAuditLog("SECURITY", "Breach logs cleared by Admin.");
-    displayBreaches();
-}
-        // --- WALK-IN LOGIC ---
-        function toggleWalkInModal() {
-            const modal = document.getElementById('walkinModal');
-            modal.classList.toggle('active');
-            if(modal.classList.contains('active')) updateServiceDropdown();
-        }
+    function filterByStatus(status) {
+        currentWalkinFilter = status;
+        
+        // Update tabs
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        document.getElementById(`tab-${status}`).classList.add('active');
+        
+        filterPatients();
+    }
 
-        function updateServiceDropdown() {
-            const select = document.getElementById('regService');
-            const customServices = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
-            const defaults = ['Check-up', 'Vaccination', 'Emergency', 'Grooming'];
-            const all = [...new Set([...defaults, ...customServices.map(s => s.name)])];
-            select.innerHTML = all.map(s => `<option value="${s}">${s}</option>`).join('');
-        }
+    function searchPatients() {
+        filterPatients();
+    }
 
-        function submitWalkIn() {
-            const walkins = JSON.parse(localStorage.getItem('walkinQueue')) || [];
-            const newPatient = {
-                ticket: (walkins.length + 1).toString().padStart(3, '0'),
-                petName: document.getElementById('regPetName').value,
-                species: document.getElementById('regSpecies').value,
-                owner: document.getElementById('regOwnerName').value,
-                service: document.getElementById('regService').value,
-                status: "WAITING",
-                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            };
-
-            walkins.push(newPatient);
-            localStorage.setItem('walkinQueue', JSON.stringify(walkins));
-            
-            document.getElementById('regForm').reset();
-            toggleWalkInModal();
-            renderQueue();
-        }
-
-        function renderQueue() {
-            const grid = document.getElementById('queueGrid');
-            const walkins = JSON.parse(localStorage.getItem('walkinQueue')) || [];
-            
-            if(walkins.length === 0) {
-                grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px; background:white; border-radius:20px; border:2px dashed #cbd5e1; color:#94a3b8;">No patients in queue.</div>`;
-                return;
+    function filterPatients() {
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const serviceFilter = document.getElementById('serviceFilter').value;
+        const speciesFilter = document.getElementById('speciesFilter').value;
+        
+        let filtered = walkins.filter(patient => {
+            // Status filter
+            if (currentWalkinFilter === 'waiting') {
+                if (patient.status !== 'WAITING' && patient.status !== 'Waiting') return false;
+            } else if (currentWalkinFilter === 'admitted') {
+                if (patient.status !== 'ADMITTED' && patient.status !== 'Admitted') return false;
+            } else if (currentWalkinFilter === 'completed') {
+                if (patient.status !== 'COMPLETED' && patient.status !== 'Completed') return false;
             }
+            
+            // Search filter
+            if (search) {
+                const searchStr = `${patient.petName || ''} ${patient.owner || ''} ${patient.ticket || ''}`.toLowerCase();
+                if (!searchStr.includes(search)) return false;
+            }
+            
+            // Service filter
+            if (serviceFilter && patient.service !== serviceFilter) return false;
+            
+            // Species filter
+            if (speciesFilter && patient.species !== speciesFilter) return false;
+            
+            return true;
+        });
+        
+        renderQueue(filtered.reverse());
+    }
 
-            grid.innerHTML = [...walkins].reverse().map((p, i) => {
-                const actualIndex = walkins.length - 1 - i;
-                return `
-                    <div class="queue-card">
-                        <span class="ticket-no">#${p.ticket}</span>
-                        <div style="margin-top:5px;">
-                            <strong style="font-size:18px; color:var(--text-main);">${p.petName}</strong>
-                            <p style="font-size:12px; color:var(--text-muted); font-weight:600;">${p.species.toUpperCase()}</p>
+    function renderQueue(data) {
+        const grid = document.getElementById('queueGrid');
+        
+        if (data.length === 0) {
+            grid.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-users"></i>
+                    <h3>No patients in queue</h3>
+                    <p>${currentWalkinFilter === 'all' ? 'Register a new patient to get started.' : 'No patients match the current filter.'}</p>
+                    ${currentWalkinFilter !== 'all' ? 
+                        `<button class="btn btn-outline" onclick="filterByStatus('all')" style="margin-top: 15px;">
+                            <i class="fas fa-eye"></i> View All Patients
+                        </button>` : 
+                        `<button class="btn btn-primary" onclick="toggleWalkInModal()" style="margin-top: 15px;">
+                            <i class="fas fa-plus"></i> Register First Patient
+                        </button>`
+                    }
+                </div>
+            `;
+            return;
+        }
+
+        grid.innerHTML = data.map((patient, index) => {
+            const originalIndex = walkins.findIndex(w => 
+                w.ticket === patient.ticket && 
+                w.petName === patient.petName
+            );
+            
+            let statusClass = 'status-waiting';
+            let statusText = 'Waiting';
+            
+            if (patient.status === 'ADMITTED' || patient.status === 'Admitted') {
+                statusClass = 'status-admitted';
+                statusText = 'Admitted';
+            } else if (patient.status === 'COMPLETED' || patient.status === 'Completed') {
+                statusClass = 'status-completed';
+                statusText = 'Completed';
+            } else if (patient.status === 'CANCELLED' || patient.status === 'Cancelled') {
+                statusClass = 'status-cancelled';
+                statusText = 'Cancelled';
+            }
+            
+            const speciesIcon = getSpeciesIcon(patient.species);
+            
+            return `
+                <div class="queue-card">
+                    <span class="ticket-no">#${patient.ticket}</span>
+                    
+                    <div class="pet-avatar">
+                        <i class="${speciesIcon}"></i>
+                    </div>
+                    
+                    <div style="margin-top: 5px;">
+                        <strong style="font-size: 18px; color: var(--text-main);">${patient.petName}</strong>
+                        <p style="font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">
+                            ${patient.species}
+                        </p>
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <div style="font-size: 14px; color: var(--text-muted); margin-bottom: 8px;">
+                            <strong>Owner:</strong> ${patient.owner}
                         </div>
-                        <div style="margin-top:15px; font-size:14px;">
-                            <p><strong>Owner:</strong> ${p.owner}</p>
-                            <p><strong>Service:</strong> ${p.service}</p>
-                        </div>
-                        <div style="margin-top:20px; padding-top:15px; border-top:1px solid #f1f5f9; display:flex; justify-content:space-between; align-items:center;">
-                            <span style="font-size:11px; font-weight:800; color:#f59e0b;"><i class="fas fa-clock"></i> ${p.time}</span>
-                            <button onclick="admitPatient(${actualIndex})" style="background:#0f172a; color:white; border:none; padding:8px 15px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer;">ADMIT</button>
+                        <div class="service-tag">${patient.service}</div>
+                        <div class="time-display" style="margin-top: 10px;">
+                            <i class="fas fa-clock"></i> ${patient.time || 'Time not set'}
                         </div>
                     </div>
-                `;
-            }).join('');
-        }
+                    
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
+                        <span class="status-badge ${statusClass}">${statusText}</span>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn-action" onclick="viewPatientDetails(${originalIndex})" style="background: var(--primary); color: white;">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            ${statusText === 'Waiting' ? 
+                                `<button class="btn-action" onclick="admitPatient(${originalIndex})" style="background: var(--success); color: white;">
+                                    <i class="fas fa-user-check"></i>
+                                </button>` : ''
+                            }
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
 
-        function admitPatient(index) {
-            let walkins = JSON.parse(localStorage.getItem('walkinQueue')) || [];
-            if(confirm(`Admit ${walkins[index].petName} now?`)) {
-                walkins.splice(index, 1);
-                localStorage.setItem('walkinQueue', JSON.stringify(walkins));
-                renderQueue();
-            }
+    function getSpeciesIcon(species) {
+        switch(species?.toLowerCase()) {
+            case 'dog': return 'fas fa-dog';
+            case 'cat': return 'fas fa-cat';
+            case 'bird': return 'fas fa-dove';
+            case 'exotic': return 'fas fa-dragon';
+            default: return 'fas fa-paw';
         }
+    }
 
-        function handleLogout() { if(confirm("Are you sure you want to logout?")) window.location.href = "login.html"; }
+    function resetFilters() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('serviceFilter').value = '';
+        document.getElementById('speciesFilter').value = '';
+        filterByStatus('all');
+    }
+
+    // --- PATIENT ACTIONS ---
+    function toggleWalkInModal() {
+        const modal = document.getElementById('walkinModal');
+        modal.classList.toggle('active');
+        if(modal.classList.contains('active')) {
+            updateServiceDropdown();
+            document.getElementById('regForm').reset();
+        }
+    }
+
+    function updateServiceDropdown() {
+        const select = document.getElementById('regService');
+        const customServices = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+        const defaults = ['Check-up', 'Vaccination', 'Emergency', 'Grooming', 'Dental Cleaning', 'Surgery'];
+        const all = [...new Set([...defaults, ...customServices.map(s => s.name)])];
+        select.innerHTML = all.map(s => `<option value="${s}">${s}</option>`).join('');
+    }
+
+    function submitWalkIn() {
+        const walkins = JSON.parse(localStorage.getItem('walkinQueue')) || [];
+        const lastTicket = walkins.length > 0 ? 
+            parseInt(walkins[walkins.length - 1].ticket.replace('#', '')) : 0;
         
-        // Function to redirect to service management (placeholder)
-        function openServiceModalFromProfile() {
-            alert("Redirecting to Service Management...");
-            // O pwede mong i-open ang service modal dito kung gusto mo.
+        const newPatient = {
+            id: Date.now(),
+            ticket: (lastTicket + 1).toString().padStart(3, '0'),
+            petName: document.getElementById('regPetName').value.trim(),
+            species: document.getElementById('regSpecies').value,
+            owner: document.getElementById('regOwnerName').value.trim(),
+            phone: document.getElementById('regPhone').value.trim() || 'Not provided',
+            service: document.getElementById('regService').value,
+            status: "WAITING",
+            date: new Date().toISOString().split('T')[0],
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            registeredBy: document.getElementById('topbar-name').innerText,
+            registeredAt: new Date().toISOString()
+        };
+
+        if (!newPatient.petName || !newPatient.owner) {
+            alert("Please fill in all required fields!");
+            return;
         }
+
+        walkins.push(newPatient);
+        localStorage.setItem('walkinQueue', JSON.stringify(walkins));
+        
+        addAuditLog("WALKIN_REGISTER", `Registered walk-in patient: ${newPatient.petName} (Ticket #${newPatient.ticket})`);
+        alert(`Patient registered successfully! Ticket #${newPatient.ticket}`);
+        
+        document.getElementById('regForm').reset();
+        toggleWalkInModal();
+        loadWalkins();
+    }
+
+    function viewPatientDetails(index) {
+        currentViewingIndex = index;
+        const patient = walkins[index];
+        if (!patient) return;
+
+        document.getElementById('detail-ticket').textContent = `#${patient.ticket}`;
+        document.getElementById('detail-pet').textContent = patient.petName;
+        document.getElementById('detail-species').textContent = patient.species;
+        document.getElementById('detail-owner').textContent = patient.owner;
+        document.getElementById('detail-service').textContent = patient.service;
+        document.getElementById('detail-time').textContent = patient.time || 'Not recorded';
+        document.getElementById('detail-status').textContent = patient.status || 'Waiting';
+
+        const actionButtons = document.getElementById('actionButtons');
+        actionButtons.innerHTML = '';
+
+        if (patient.status === 'WAITING' || patient.status === 'Waiting') {
+            actionButtons.innerHTML = `
+                <button class="btn btn-success" onclick="admitPatient(${index})" style="flex: 1;">
+                    <i class="fas fa-user-check"></i> Admit Patient
+                </button>
+                <button class="btn btn-warning" onclick="cancelPatient(${index})" style="flex: 1;">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            `;
+        } else if (patient.status === 'ADMITTED' || patient.status === 'Admitted') {
+            actionButtons.innerHTML = `
+                <button class="btn btn-primary" onclick="completePatient(${index})" style="flex: 1;">
+                    <i class="fas fa-check-circle"></i> Mark as Completed
+                </button>
+                <button class="btn btn-outline" onclick="editPatient(${index})" style="flex: 1;">
+                    <i class="fas fa-edit"></i> Edit Details
+                </button>
+            `;
+        } else {
+            actionButtons.innerHTML = `
+                <button class="btn btn-outline" onclick="reopenPatient(${index})" style="flex: 1;">
+                    <i class="fas fa-redo"></i> Re-open
+                </button>
+            `;
+        }
+
+        document.getElementById('patientDetailsModal').classList.add('active');
+    }
+
+    function closePatientDetails() {
+        document.getElementById('patientDetailsModal').classList.remove('active');
+        currentViewingIndex = -1;
+    }
+
+    function admitPatient(index) {
+        const patient = walkins[index];
+        if (!confirm(`Admit ${patient.petName} (Ticket #${patient.ticket})?`)) return;
+
+        walkins[index].status = 'ADMITTED';
+        walkins[index].admittedBy = document.getElementById('topbar-name').innerText;
+        walkins[index].admittedAt = new Date().toISOString();
+        walkins[index].admittedTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        localStorage.setItem('walkinQueue', JSON.stringify(walkins));
+        
+        addAuditLog("WALKIN_ADMIT", `Admitted walk-in patient: ${patient.petName} (Ticket #${patient.ticket})`);
+        alert(`Patient admitted successfully!`);
+        
+        loadWalkins();
+        closePatientDetails();
+    }
+
+    function completePatient(index) {
+        const patient = walkins[index];
+        if (!confirm(`Mark ${patient.petName} (Ticket #${patient.ticket}) as completed?`)) return;
+
+        walkins[index].status = 'COMPLETED';
+        walkins[index].completedBy = document.getElementById('topbar-name').innerText;
+        walkins[index].completedAt = new Date().toISOString();
+        walkins[index].completedTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        localStorage.setItem('walkinQueue', JSON.stringify(walkins));
+        
+        // Add to completed records
+        const completedRecord = {
+            ...patient,
+            type: "Walk-in",
+            completedDate: new Date().toISOString().split('T')[0],
+            completedBy: document.getElementById('topbar-name').innerText
+        };
+        
+        const completedRecords = JSON.parse(localStorage.getItem('vetify_completed_records') || '[]');
+        completedRecords.unshift(completedRecord);
+        localStorage.setItem('vetify_completed_records', JSON.stringify(completedRecords.slice(0, 1000)));
+        
+        addAuditLog("WALKIN_COMPLETE", `Completed walk-in patient: ${patient.petName} (Ticket #${patient.ticket})`);
+        alert(`Patient marked as completed!`);
+        
+        loadWalkins();
+        closePatientDetails();
+    }
+
+    function cancelPatient(index) {
+        const patient = walkins[index];
+        if (!confirm(`Cancel ${patient.petName} (Ticket #${patient.ticket})?`)) return;
+
+        walkins[index].status = 'CANCELLED';
+        walkins[index].cancelledBy = document.getElementById('topbar-name').innerText;
+        walkins[index].cancelledAt = new Date().toISOString();
+
+        localStorage.setItem('walkinQueue', JSON.stringify(walkins));
+        
+        addAuditLog("WALKIN_CANCEL", `Cancelled walk-in patient: ${patient.petName} (Ticket #${patient.ticket})`);
+        alert(`Patient cancelled.`);
+        
+        loadWalkins();
+        closePatientDetails();
+    }
+
+    function reopenPatient(index) {
+        const patient = walkins[index];
+        if (!confirm(`Re-open ${patient.petName} (Ticket #${patient.ticket})?`)) return;
+
+        walkins[index].status = 'WAITING';
+        walkins[index].reopenedBy = document.getElementById('topbar-name').innerText;
+        walkins[index].reopenedAt = new Date().toISOString();
+
+        localStorage.setItem('walkinQueue', JSON.stringify(walkins));
+        
+        addAuditLog("WALKIN_REOPEN", `Re-opened walk-in patient: ${patient.petName} (Ticket #${patient.ticket})`);
+        alert(`Patient re-opened successfully!`);
+        
+        loadWalkins();
+        closePatientDetails();
+    }
+
+    function editPatient(index) {
+        // Implementation for editing patient details
+        alert("Edit functionality coming soon!");
+    }
+
+    // --- ADMIN PROFILE & SERVICES LOGIC ---
+    function openAdminModal() {
+        document.getElementById('input-admin-name').value = localStorage.getItem('vetify_admin_name') || "Admin User";
+        document.getElementById('input-admin-role').value = localStorage.getItem('vetify_admin_role') || "Clinic Manager";
+        document.getElementById('adminEditModal').classList.add('active');
+    }
+
+    function closeAdminModal() {
+        document.getElementById('adminEditModal').classList.remove('active');
+    }
+
+    function saveAdminProfile() {
+        const name = document.getElementById('input-admin-name').value;
+        const role = document.getElementById('input-admin-role').value;
+        if(!name) return alert("Name required");
+        localStorage.setItem('vetify_admin_name', name);
+        localStorage.setItem('vetify_admin_role', role);
+        addAuditLog("PROFILE_UPDATE", `Updated admin to ${name}`);
+        loadAdminProfile();
+        closeAdminModal();
+        alert("Profile updated successfully!");
+    }
+
+    function loadAdminProfile() {
+        const name = localStorage.getItem('vetify_admin_name') || "Admin User";
+        const role = localStorage.getItem('vetify_admin_role') || "Clinic Manager";
+        document.getElementById('welcome-name').innerText = name;
+        document.getElementById('topbar-name').innerText = name;
+        document.getElementById('topbar-role').innerText = role;
+        const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+        document.getElementById('topbar-initials').innerText = initials || "AD";
+    }
+
+    function openServiceModalFromProfile() { 
+        closeAdminModal(); 
+        setTimeout(() => toggleServiceModal(), 300); 
+    }
+
+    function toggleServiceModal() {
+        const modal = document.getElementById('serviceModal');
+        modal.classList.toggle('active');
+        if (modal.classList.contains('active')) renderServiceList();
+    }
+
+    function addNewService() {
+        const name = document.getElementById('newServiceName').value.trim();
+        const desc = document.getElementById('newServiceDesc').value.trim();
+        if (!name) return alert("Enter service name.");
+        let services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+        services.push({ name, description: desc || "Professional care." });
+        localStorage.setItem('vetify_services_v2', JSON.stringify(services));
+        addAuditLog("SERVICE_ADDED", `New service: ${name}`);
+        document.getElementById('newServiceName').value = '';
+        document.getElementById('newServiceDesc').value = '';
+        renderServiceList();
+        updateServiceDropdown();
+        alert("Service added successfully!");
+    }
+
+    function renderServiceList() {
+        const services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+        const container = document.getElementById('serviceListContainer');
+        container.innerHTML = services.map(s => `
+            <div class="service-item">
+                <div><strong style="color: var(--primary);">${s.name}</strong><br><small style="color: var(--text-muted);">${s.description}</small></div>
+                <i class="fas fa-trash trash-icon" onclick="deleteService('${s.name}')"></i>
+            </div>
+        `).join('') || '<p style="text-align:center; font-size:12px; color:#94a3b8; padding: 20px;">No services added.</p>';
+    }
+
+    function deleteService(name) {
+        if (!confirm(`Delete service "${name}"?`)) return;
+        let services = JSON.parse(localStorage.getItem('vetify_services_v2') || '[]');
+        localStorage.setItem('vetify_services_v2', JSON.stringify(services.filter(s => s.name !== name)));
+        addAuditLog("SERVICE_DELETED", `Removed service: ${name}`);
+        renderServiceList();
+        updateServiceDropdown();
+    }
+
+    // --- SYSTEM LOGS LOGIC ---
+    function toggleSettingsModal() {
+        const modal = document.getElementById('settingsModal');
+        modal.classList.toggle('active');
+        if (modal.classList.contains('active')) {
+            loadAuditLogs();
+            displayBreaches();
+        }
+    }
+
+    function addAuditLog(action, details) {
+        let logs = JSON.parse(localStorage.getItem('vetify_audit_logs') || '[]');
+        logs.unshift({ 
+            timestamp: new Date().toLocaleString(), 
+            action: action, 
+            details: details,
+            user: document.getElementById('topbar-name').innerText || 'System'
+        });
+        localStorage.setItem('vetify_audit_logs', JSON.stringify(logs.slice(0, 100)));
+    }
+
+    function loadAuditLogs() {
+        const logBody = document.getElementById('auditLogBody');
+        const logs = JSON.parse(localStorage.getItem('vetify_audit_logs') || '[]');
+        logBody.innerHTML = logs.map(l => `
+            <tr>
+                <td style="padding:10px;">${l.timestamp}</td>
+                <td style="padding:10px;"><b>${l.action}</b></td>
+                <td style="padding:10px;">${l.details}</td>
+                <td style="padding:10px; color:var(--text-muted);">${l.user || 'System'}</td>
+            </tr>
+        `).join('') || '<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--text-muted);">No logs found</td></tr>';
+    }
+
+    function applyRetentionCleanup() {
+        const days = parseInt(document.getElementById('retentionPeriod').value);
+        const now = new Date();
+        
+        // Filter walk-ins
+        const filtered = walkins.filter(patient => {
+            if (!patient.date) return true;
+            const patientDate = new Date(patient.date);
+            return isNaN(patientDate) ? true : (now - patientDate) / (1000 * 60 * 60 * 24) <= days;
+        });
+
+        const deleted = walkins.length - filtered.length;
+        if (deleted === 0) {
+            alert("No records to delete.");
+            return;
+        }
+
+        if (confirm(`Delete ${deleted} old walk-in records? This action cannot be undone.`)) {
+            walkins = filtered;
+            localStorage.setItem('walkinQueue', JSON.stringify(walkins));
+            
+            addAuditLog("DATA_CLEANUP", `Removed ${deleted} walk-in records (Policy: ${days} days)`);
+            alert("Cleanup complete.");
+            
+            loadWalkins();
+            loadAuditLogs();
+        }
+    }
+
+    function displayBreaches() {
+        const box = document.getElementById('breachLogs');
+        const logs = JSON.parse(localStorage.getItem('vetify_breach_logs') || '[]');
+        box.innerHTML = logs.length ? logs.join('<br>') : 'No unauthorized access detected.';
+    }
+
+    function clearBreaches() {
+        if (!confirm("Clear all security breach logs?")) return;
+        localStorage.removeItem('vetify_breach_logs');
+        addAuditLog("SECURITY", "Breach logs cleared by Admin.");
+        displayBreaches();
+    }
+
+    function handleLogout() { 
+        if(confirm("Are you sure you want to logout?")) {
+            addAuditLog("LOGOUT", "User logged out of the system");
+            window.location.href = "login.html"; 
+        }
+    }
 </script>
 </body>
 </html>
